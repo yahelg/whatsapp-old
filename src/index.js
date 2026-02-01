@@ -6,6 +6,7 @@ const path = require('path');
 const { processMessage } = require('./processor');
 const { getState } = require('./state');
 const { handleQuery } = require('./query');
+const { startScheduler } = require('./scheduler');
 
 // Check for API key
 if (!process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY === 'your_api_key_here') {
@@ -87,6 +88,12 @@ client.on('ready', async () => {
         groups.forEach(c => console.log(`  - ${c.name}`));
         console.log('\nSet WHATSAPP_GROUP_NAME and/or WHATSAPP_QUERY_GROUP in .env');
         process.exit(1);
+    }
+
+    // Start daily scheduler if query group exists
+    if (queryGroupId) {
+        // TEST: Run at 21:30 today (change to '30 6 * * *' for 6:30 AM daily)
+        startScheduler(client, queryGroupId, '30 21 * * *');
     }
 
     console.log('\nListening for messages...\n');
