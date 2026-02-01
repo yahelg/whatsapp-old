@@ -66,18 +66,16 @@ function startScheduler(client, groupId, testCron = null) {
     whatsappClient = client;
     queryGroupId = groupId;
 
-    // Default: 6:30 AM every day
-    const cronExpression = testCron || '30 6 * * *';
+    // 6:30 AM Israel time = 4:30 AM UTC (winter, UTC+2)
+    // Note: Israel switches to summer time (UTC+3) end of March
+    const cronExpression = testCron || '30 4 * * *';
 
     cron.schedule(cronExpression, () => {
-        console.log('[SCHEDULER] Triggered daily update');
+        console.log('[SCHEDULER] Triggered daily update at', new Date().toLocaleString());
         sendDailyUpdate();
-    }, {
-        scheduled: true,
-        timezone: "Asia/Jerusalem"
     });
 
-    console.log(`[SCHEDULER] Daily updates scheduled at: ${cronExpression} (Asia/Jerusalem)`);
+    console.log(`[SCHEDULER] Daily updates scheduled at: ${cronExpression} UTC (6:30 AM Israel)`);
 }
 
 module.exports = { startScheduler, sendDailyUpdate, getLastScheduledMessage };
