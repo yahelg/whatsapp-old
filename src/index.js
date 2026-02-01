@@ -92,7 +92,7 @@ client.on('ready', async () => {
 
     // Start daily scheduler if query group exists
     if (queryGroupId) {
-        // Daily update at 6:30 AM Israel time
+        // Daily update at 6:30 AM Israel time (4:30 UTC)
         startScheduler(client, queryGroupId);
     }
 
