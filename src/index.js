@@ -6,7 +6,7 @@ const path = require('path');
 const { processMessage } = require('./processor');
 const { getState } = require('./state');
 const { handleQuery } = require('./query');
-const { startScheduler } = require('./scheduler');
+const { startScheduler, getLastScheduledMessage } = require('./scheduler');
 
 // Check for API key
 if (!process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY === 'your_api_key_here') {
@@ -92,8 +92,8 @@ client.on('ready', async () => {
 
     // Start daily scheduler if query group exists
     if (queryGroupId) {
-        // TEST: Run at 21:30 today (change to '30 6 * * *' for 6:30 AM daily)
-        startScheduler(client, queryGroupId, '30 21 * * *');
+        // Daily update at 6:30 AM Israel time
+        startScheduler(client, queryGroupId);
     }
 
     console.log('\nListening for messages...\n');
@@ -114,6 +114,12 @@ client.on('message_create', async (message) => {
         if (recentBotReplies.has(message.body)) {
             console.log(`[DEBUG] Skipping bot's own reply`);
             recentBotReplies.delete(message.body);
+            return;
+        }
+
+        // Skip scheduled messages
+        if (getLastScheduledMessage() && message.body === getLastScheduledMessage()) {
+            console.log(`[DEBUG] Skipping scheduled message`);
             return;
         }
 

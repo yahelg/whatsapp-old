@@ -57,6 +57,14 @@ function addException(date, location, reason) {
 
 function addReminder(date, text) {
     const state = loadState();
+
+    // Check for duplicate (same date and text)
+    const exists = state.reminders.some(r => r.date === date && r.text === text);
+    if (exists) {
+        console.log(`[STATE] Reminder already exists: ${date} - ${text}`);
+        return state;
+    }
+
     state.reminders.push({ date, text, addedAt: new Date().toISOString() });
 
     // Keep only future/recent reminders

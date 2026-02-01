@@ -4,6 +4,15 @@ const { getState, getLocationForDate, getRemindersForDate } = require('./state')
 
 let whatsappClient = null;
 let queryGroupId = null;
+let lastScheduledMessage = null;  // Track scheduled messages to avoid replying to them
+
+function getLastScheduledMessage() {
+    return lastScheduledMessage;
+}
+
+function clearLastScheduledMessage() {
+    lastScheduledMessage = null;
+}
 
 function fetchWeather() {
     return new Promise((resolve) => {
@@ -40,12 +49,16 @@ async function sendDailyUpdate() {
             message += `\nReminders: ${reminders.map(r => r.text).join(', ')}`;
         }
 
-        console.log(`[SCHEDULER] Sending daily update: ${message}`);
+        console.log(`[SCHEDULER] Sending: ${message}`);
+        lastScheduledMessage = message;  // Track so we don't reply to it
         await whatsappClient.sendMessage(queryGroupId, message);
         console.log('[SCHEDULER] Daily update sent!');
 
+        // Clear after 30 seconds
+        setTimeout(() => { lastScheduledMessage = null; }, 30000);
+
     } catch (err) {
-        console.error('[SCHEDULER] Error sending daily update:', err.message);
+        console.error('[SCHEDULER] Error:', err);
     }
 }
 
@@ -59,9 +72,12 @@ function startScheduler(client, groupId, testCron = null) {
     cron.schedule(cronExpression, () => {
         console.log('[SCHEDULER] Triggered daily update');
         sendDailyUpdate();
+    }, {
+        scheduled: true,
+        timezone: "Asia/Jerusalem"
     });
 
-    console.log(`[SCHEDULER] Scheduled daily updates at: ${cronExpression}`);
+    console.log(`[SCHEDULER] Daily updates scheduled at: ${cronExpression} (Asia/Jerusalem)`);
 }
 
-module.exports = { startScheduler, sendDailyUpdate };
+module.exports = { startScheduler, sendDailyUpdate, getLastScheduledMessage };
