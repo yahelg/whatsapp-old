@@ -86,14 +86,15 @@ function getLocationForDate(date) {
     const state = loadState();
     const dateStr = date.toISOString().split('T')[0];
 
+    const dayName = date.toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase();
+    const defaultLocation = state.defaultSchedule[dayName] || 'emek';
+
     const exception = state.exceptions.find(e => e.date === dateStr);
-    if (exception) {
+    if (exception && exception.location !== defaultLocation) {
         return { location: exception.location, isException: true, reason: exception.reason };
     }
 
-    const dayName = date.toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase();
-    const location = state.defaultSchedule[dayName] || 'emek';
-    return { location, isException: false };
+    return { location: exception?.location || defaultLocation, isException: false };
 }
 
 function getState() {
