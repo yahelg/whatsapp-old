@@ -4,30 +4,51 @@ let weatherCache = null;
 let cacheTime = 0;
 const CACHE_DURATION = 60 * 60 * 1000; // 1 hour
 
-function fetchWeatherData() {
+function fetchOnce() {
     return new Promise((resolve) => {
-        const now = Date.now();
-        if (weatherCache && (now - cacheTime) < CACHE_DURATION) {
-            return resolve(weatherCache);
-        }
-
         const req = https.get('https://wttr.in/Jerusalem?format=j1', (res) => {
             let data = '';
             res.on('data', chunk => data += chunk);
             res.on('end', () => {
                 try {
-                    const parsed = JSON.parse(data);
-                    weatherCache = parsed;
-                    cacheTime = now;
-                    resolve(parsed);
-                } catch {
+                    resolve(JSON.parse(data));
+                } catch (e) {
+                    console.error('[WEATHER] Parse error:', e.message);
                     resolve(null);
                 }
             });
         });
-        req.on('error', () => resolve(null));
-        req.setTimeout(5000, () => { req.destroy(); resolve(null); });
+        req.on('error', (e) => {
+            console.error('[WEATHER] Request error:', e.message);
+            resolve(null);
+        });
+        req.setTimeout(10000, () => {
+            console.error('[WEATHER] Request timeout');
+            req.destroy();
+            resolve(null);
+        });
     });
+}
+
+async function fetchWeatherData() {
+    const now = Date.now();
+    if (weatherCache && (now - cacheTime) < CACHE_DURATION) {
+        return weatherCache;
+    }
+
+    // Try up to 2 times
+    for (let attempt = 0; attempt < 2; attempt++) {
+        const data = await fetchOnce();
+        if (data) {
+            weatherCache = data;
+            cacheTime = now;
+            return data;
+        }
+        if (attempt === 0) console.log('[WEATHER] Retrying...');
+    }
+
+    console.error('[WEATHER] Failed to fetch weather data');
+    return weatherCache; // return stale cache if available, otherwise null
 }
 
 function formatDayWeather(day) {
