@@ -10,6 +10,29 @@ function getLastScheduledMessage() {
     return lastScheduledMessage;
 }
 
+function buildUpdateNotification(result) {
+    const lines = [];
+
+    if (result.hasScheduleChange && result.scheduleChanges) {
+        for (const change of result.scheduleChanges) {
+            const d = new Date(change.date + 'T12:00:00Z');
+            const label = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+            const loc = change.location.charAt(0).toUpperCase() + change.location.slice(1);
+            lines.push(`Schedule update: ${label} → ${loc}`);
+        }
+    }
+
+    if (result.hasReminder && result.reminders) {
+        for (const reminder of result.reminders) {
+            const d = new Date(reminder.date + 'T12:00:00Z');
+            const label = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+            lines.push(`Reminder for ${label}: ${reminder.text}`);
+        }
+    }
+
+    return lines.join('\n');
+}
+
 function buildDailyMessage(locationInfo, weather, reminders) {
     let message = `Good morning! Today: ${locationInfo.location.charAt(0).toUpperCase() + locationInfo.location.slice(1)}`;
 
@@ -68,4 +91,4 @@ function startScheduler(client, groupId, testCron = null) {
     console.log(`[SCHEDULER] Daily updates scheduled at: ${cronExpression} (Israel time)`);
 }
 
-module.exports = { startScheduler, sendDailyUpdate, getLastScheduledMessage, buildDailyMessage };
+module.exports = { startScheduler, sendDailyUpdate, getLastScheduledMessage, buildDailyMessage, buildUpdateNotification };

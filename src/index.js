@@ -6,7 +6,7 @@ const path = require('path');
 const { processMessage } = require('./processor');
 const { getState } = require('./state');
 const { handleQuery } = require('./query');
-const { startScheduler, getLastScheduledMessage } = require('./scheduler');
+const { startScheduler, getLastScheduledMessage, buildUpdateNotification } = require('./scheduler');
 
 // Check for API key
 if (!process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY === 'your_api_key_here') {
@@ -159,8 +159,14 @@ client.on('message_create', async (message) => {
 
         const result = await processMessage(message.body, senderName);
 
-        if (result.updated) {
-            console.log('[UPDATED] Schedule/reminders changed! Check state.json');
+        if (result.updated && queryGroupId) {
+            console.log('[UPDATED] Schedule/reminders changed! Notifying query group.');
+            const notification = buildUpdateNotification(result.result);
+            if (notification) {
+                recentBotReplies.add(notification);
+                await client.sendMessage(queryGroupId, notification);
+                setTimeout(() => recentBotReplies.delete(notification), 10000);
+            }
         }
         return;
     }

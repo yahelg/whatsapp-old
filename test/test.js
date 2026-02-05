@@ -203,7 +203,7 @@ describe('weather.js', () => {
 // --- scheduler.js tests ---
 
 describe('scheduler.js', () => {
-    const { buildDailyMessage } = require('../src/scheduler');
+    const { buildDailyMessage, buildUpdateNotification } = require('../src/scheduler');
 
     it('builds basic message with location and weather', () => {
         const msg = buildDailyMessage(
@@ -244,6 +244,51 @@ describe('scheduler.js', () => {
             []
         );
         assert.ok(msg.includes('Weather in Jerusalem: Weather unavailable'));
+    });
+
+    describe('buildUpdateNotification', () => {
+        it('builds notification for schedule change', () => {
+            const msg = buildUpdateNotification({
+                hasScheduleChange: true,
+                scheduleChanges: [{ date: '2026-02-06', location: 'emek', reason: 'Changed' }],
+                hasReminder: false,
+                reminders: []
+            });
+            assert.ok(msg.includes('Schedule update'));
+            assert.ok(msg.includes('Emek'));
+        });
+
+        it('builds notification for new reminder', () => {
+            const msg = buildUpdateNotification({
+                hasScheduleChange: false,
+                scheduleChanges: [],
+                hasReminder: true,
+                reminders: [{ date: '2026-02-06', text: 'Bring apples' }]
+            });
+            assert.ok(msg.includes('Reminder for'));
+            assert.ok(msg.includes('Bring apples'));
+        });
+
+        it('combines schedule change and reminder', () => {
+            const msg = buildUpdateNotification({
+                hasScheduleChange: true,
+                scheduleChanges: [{ date: '2026-02-06', location: 'emek', reason: 'Changed' }],
+                hasReminder: true,
+                reminders: [{ date: '2026-02-06', text: 'Bring apples' }]
+            });
+            assert.ok(msg.includes('Schedule update'));
+            assert.ok(msg.includes('Reminder for'));
+        });
+
+        it('returns empty string when no changes', () => {
+            const msg = buildUpdateNotification({
+                hasScheduleChange: false,
+                scheduleChanges: [],
+                hasReminder: false,
+                reminders: []
+            });
+            assert.strictEqual(msg, '');
+        });
     });
 });
 
