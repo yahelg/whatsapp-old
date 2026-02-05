@@ -3,6 +3,7 @@ const https = require('https');
 let weatherCache = null;
 let cacheTime = 0;
 const CACHE_DURATION = 60 * 60 * 1000; // 1 hour
+let fetchInProgress = null; // prevent concurrent fetches
 
 function fetchOnce() {
     return new Promise((resolve) => {
@@ -36,19 +37,29 @@ async function fetchWeatherData() {
         return weatherCache;
     }
 
-    // Try up to 2 times
-    for (let attempt = 0; attempt < 2; attempt++) {
-        const data = await fetchOnce();
-        if (data) {
-            weatherCache = data;
-            cacheTime = now;
-            return data;
-        }
-        if (attempt === 0) console.log('[WEATHER] Retrying...');
-    }
+    // If a fetch is already in progress, wait for it instead of starting another
+    if (fetchInProgress) return fetchInProgress;
 
-    console.error('[WEATHER] Failed to fetch weather data');
-    return weatherCache; // return stale cache if available, otherwise null
+    fetchInProgress = (async () => {
+        for (let attempt = 0; attempt < 2; attempt++) {
+            const data = await fetchOnce();
+            if (data) {
+                weatherCache = data;
+                cacheTime = Date.now();
+                console.log('[WEATHER] Fetched successfully');
+                return data;
+            }
+            if (attempt === 0) console.log('[WEATHER] Retrying...');
+        }
+        console.error('[WEATHER] Failed to fetch weather data');
+        return weatherCache; // stale cache fallback
+    })();
+
+    try {
+        return await fetchInProgress;
+    } finally {
+        fetchInProgress = null;
+    }
 }
 
 function formatDayWeather(day) {

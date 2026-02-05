@@ -1,6 +1,6 @@
 const cron = require('node-cron');
 const { getLocationForDate, getRemindersForDate } = require('./state');
-const { getTodayWeather } = require('./weather');
+const { getTodayWeather, fetchWeatherData } = require('./weather');
 
 let whatsappClient = null;
 let queryGroupId = null;
@@ -87,6 +87,16 @@ function startScheduler(client, groupId, testCron = null) {
         console.log('[SCHEDULER] Triggered daily update at', new Date().toLocaleString());
         sendDailyUpdate();
     }, { timezone: 'Asia/Jerusalem' });
+
+    // Refresh weather cache every hour
+    cron.schedule('0 * * * *', () => {
+        fetchWeatherData().then(() => console.log('[SCHEDULER] Weather cache refreshed'));
+    }, { timezone: 'Asia/Jerusalem' });
+
+    // Pre-fetch weather on startup
+    fetchWeatherData().then(data => {
+        console.log(`[SCHEDULER] Weather pre-fetch: ${data ? 'OK' : 'FAILED'}`);
+    });
 
     console.log(`[SCHEDULER] Daily updates scheduled at: ${cronExpression} (Israel time)`);
 }
