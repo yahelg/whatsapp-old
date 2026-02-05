@@ -1,9 +1,10 @@
 const Anthropic = require('@anthropic-ai/sdk');
 const { getState, getConversationHistory, addToHistory } = require('./state');
+const { getWeekForecast } = require('./weather');
 
 const client = new Anthropic();
 
-function buildSystemPrompt() {
+function buildSystemPrompt(weatherForecast) {
     const today = new Date();
     const state = getState();
 
@@ -28,13 +29,13 @@ function buildSystemPrompt() {
             date: dateStr,
             dayEn: dayName,
             location,
-            isException: !!exception,
+            isException: !!exception && exception.location !== defaultLoc,
             exceptionReason: exception?.reason,
             reminders: reminders.map(r => r.text)
         });
     }
 
-    return `CRITICAL: You MUST respond in English only. Never respond in Hebrew or any other language.
+    let prompt = `CRITICAL: You MUST respond in English only. Never respond in Hebrew or any other language.
 
 You are a helpful assistant for a kids' carpool group. You answer questions about the schedule.
 
@@ -50,28 +51,34 @@ ${weekSchedule.map(d => {
 
 DEFAULT SCHEDULE (when no exceptions):
 - Monday & Thursday: Mivneh (building)
-- Other days: Emek (valley)
+- Other days: Emek (valley)`;
 
-INSTRUCTIONS:
+    if (weatherForecast) {
+        prompt += `\n\nWEATHER FORECAST (Jerusalem):\n${weatherForecast}`;
+    }
+
+    prompt += `\n\nINSTRUCTIONS:
 - Respond in English only. Do NOT apologize or mention that you're responding in English - just answer naturally.
 - Keep responses very short and direct
+- Short messages like "?", "today", "what today", "nu", or any very brief/ambiguous query should be treated as "where are we today?" - respond with today's location and any reminders for today
 - Only mention reminders if there ARE reminders for that day. If no reminders, don't mention reminders at all.
 - For "where today/tomorrow" just say the location (e.g. "Emek" or "Mivneh today")
+- If asked about weather, use the weather forecast above. If no forecast available, say you don't have weather info.
 - You can have a casual conversation too
 - If asked to remember something, confirm briefly`;
+
+    return prompt;
 }
 
 async function handleQuery(chatId, text, senderName) {
-    // Get conversation history - but filter to only keep English responses
     const history = getConversationHistory(chatId, 4);
+    const weatherForecast = await getWeekForecast();
 
-    // Build messages array with history
     const messages = history.map(h => ({
         role: h.role,
         content: h.content
     }));
 
-    // Add current message
     messages.push({
         role: 'user',
         content: text
@@ -81,13 +88,12 @@ async function handleQuery(chatId, text, senderName) {
         const response = await client.messages.create({
             model: 'claude-3-haiku-20240307',
             max_tokens: 300,
-            system: buildSystemPrompt(),
+            system: buildSystemPrompt(weatherForecast),
             messages
         });
 
         const answer = response.content[0].text.trim();
 
-        // Save to history
         addToHistory(chatId, 'user', text);
         addToHistory(chatId, 'assistant', answer);
 
@@ -99,4 +105,4 @@ async function handleQuery(chatId, text, senderName) {
     }
 }
 
-module.exports = { handleQuery };
+module.exports = { handleQuery, buildSystemPrompt };

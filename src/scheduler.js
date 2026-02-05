@@ -1,27 +1,29 @@
 const cron = require('node-cron');
-const https = require('https');
-const { getState, getLocationForDate, getRemindersForDate } = require('./state');
+const { getLocationForDate, getRemindersForDate } = require('./state');
+const { getTodayWeather } = require('./weather');
 
 let whatsappClient = null;
 let queryGroupId = null;
-let lastScheduledMessage = null;  // Track scheduled messages to avoid replying to them
+let lastScheduledMessage = null;
 
 function getLastScheduledMessage() {
     return lastScheduledMessage;
 }
 
-function clearLastScheduledMessage() {
-    lastScheduledMessage = null;
-}
+function buildDailyMessage(locationInfo, weather, reminders) {
+    let message = `Good morning! Today: ${locationInfo.location.charAt(0).toUpperCase() + locationInfo.location.slice(1)}`;
 
-function fetchWeather() {
-    return new Promise((resolve) => {
-        https.get('https://wttr.in/Jerusalem?format=%t+%C', (res) => {
-            let data = '';
-            res.on('data', chunk => data += chunk);
-            res.on('end', () => resolve(data.trim()));
-        }).on('error', () => resolve('Weather unavailable'));
-    });
+    if (locationInfo.isException) {
+        message += ` (changed from default)`;
+    }
+
+    message += `\nWeather in Jerusalem: ${weather}`;
+
+    if (reminders.length > 0) {
+        message += `\nReminders: ${reminders.map(r => r.text).join(', ')}`;
+    }
+
+    return message;
 }
 
 async function sendDailyUpdate() {
@@ -34,23 +36,12 @@ async function sendDailyUpdate() {
         const today = new Date();
         const locationInfo = getLocationForDate(today);
         const reminders = getRemindersForDate(today);
-        const weather = await fetchWeather();
+        const weather = await getTodayWeather();
 
-        // Build message
-        let message = `Good morning! Today: ${locationInfo.location.charAt(0).toUpperCase() + locationInfo.location.slice(1)}`;
-
-        if (locationInfo.isException) {
-            message += ` (changed from default)`;
-        }
-
-        message += `\nWeather in Jerusalem: ${weather}`;
-
-        if (reminders.length > 0) {
-            message += `\nReminders: ${reminders.map(r => r.text).join(', ')}`;
-        }
+        const message = buildDailyMessage(locationInfo, weather, reminders);
 
         console.log(`[SCHEDULER] Sending: ${message}`);
-        lastScheduledMessage = message;  // Track so we don't reply to it
+        lastScheduledMessage = message;
         await whatsappClient.sendMessage(queryGroupId, message);
         console.log('[SCHEDULER] Daily update sent!');
 
@@ -74,7 +65,7 @@ function startScheduler(client, groupId, testCron = null) {
         sendDailyUpdate();
     }, { timezone: 'Asia/Jerusalem' });
 
-    console.log(`[SCHEDULER] Daily updates scheduled at: ${cronExpression} UTC (6:30 AM Israel)`);
+    console.log(`[SCHEDULER] Daily updates scheduled at: ${cronExpression} (Israel time)`);
 }
 
-module.exports = { startScheduler, sendDailyUpdate, getLastScheduledMessage };
+module.exports = { startScheduler, sendDailyUpdate, getLastScheduledMessage, buildDailyMessage };

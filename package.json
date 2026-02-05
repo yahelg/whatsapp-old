@@ -4,7 +4,8 @@
   "description": "Monitor WhatsApp group for kids location schedule changes",
   "main": "src/index.js",
   "scripts": {
-    "start": "node src/index.js"
+    "start": "node src/index.js",
+    "test": "node --test test/test.js"
   },
   "dependencies": {
     "whatsapp-web.js": "^1.26.0",
