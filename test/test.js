@@ -160,43 +160,30 @@ describe('state.js', () => {
 describe('weather.js', () => {
     const { formatDayWeather } = require('../src/weather');
 
+    // Open-Meteo format: daily object with arrays
+    const makeDaily = (min, max, code, rain) => ({
+        temperature_2m_min: [min],
+        temperature_2m_max: [max],
+        weather_code: [code],
+        precipitation_probability_max: [rain]
+    });
+
     it('formats day weather with temp range', () => {
-        const day = {
-            mintempC: '10',
-            maxtempC: '21',
-            hourly: Array.from({ length: 8 }, (_, i) => ({
-                weatherDesc: [{ value: i === 4 ? 'Partly cloudy' : 'Clear' }],
-                chanceofrain: '10'
-            }))
-        };
-        const result = formatDayWeather(day);
+        const daily = makeDaily(10, 21, 2, 10); // code 2 = Partly cloudy
+        const result = formatDayWeather(daily, 0);
         assert.strictEqual(result, '10-21°C, Partly cloudy');
     });
 
     it('includes rain chance when above 30%', () => {
-        const day = {
-            mintempC: '8',
-            maxtempC: '15',
-            hourly: Array.from({ length: 8 }, () => ({
-                weatherDesc: [{ value: 'Light rain' }],
-                chanceofrain: '75'
-            }))
-        };
-        const result = formatDayWeather(day);
+        const daily = makeDaily(8, 15, 61, 75); // code 61 = Light rain
+        const result = formatDayWeather(daily, 0);
         assert.strictEqual(result, '8-15°C, Light rain (75% rain)');
     });
 
     it('does not include rain chance when 30% or below', () => {
-        const day = {
-            mintempC: '12',
-            maxtempC: '22',
-            hourly: Array.from({ length: 8 }, () => ({
-                weatherDesc: [{ value: 'Sunny' }],
-                chanceofrain: '20'
-            }))
-        };
-        const result = formatDayWeather(day);
-        assert.strictEqual(result, '12-22°C, Sunny');
+        const daily = makeDaily(12, 22, 0, 20); // code 0 = Clear
+        const result = formatDayWeather(daily, 0);
+        assert.strictEqual(result, '12-22°C, Clear');
     });
 });
 
