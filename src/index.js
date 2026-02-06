@@ -27,7 +27,6 @@ const client = new Client({
 
 let monitorGroupId = null;
 let queryGroupId = null;
-const recentBotReplies = new Set(); // Track bot's own messages to avoid loops
 
 const monitorGroupName = process.env.WHATSAPP_GROUP_NAME || null;
 const queryGroupName = process.env.WHATSAPP_QUERY_GROUP || null;
@@ -101,23 +100,16 @@ client.on('ready', async () => {
 
 // Use message_create to catch ALL messages (including your own)
 client.on('message_create', async (message) => {
-    // For sent messages, use 'to' field; for received, use 'from'
-    const chatId = message.fromMe ? message.to : message.from;
+    // Skip all bot's own messages - avoids getContact() crash and loops
+    if (message.fromMe) {
+        return;
+    }
 
-    // Debug: log all messages
-    console.log(`[DEBUG] from: ${message.from}, to: ${message.to}, fromMe: ${message.fromMe}`);
-    console.log(`[DEBUG] chatId: ${chatId}, queryGroupId: ${queryGroupId}`);
+    const chatId = message.from;
 
     // Handle query group - chat + process for updates
     if (chatId === queryGroupId) {
-        // Skip bot's own replies to avoid infinite loop
-        if (recentBotReplies.has(message.body)) {
-            console.log(`[DEBUG] Skipping bot's own reply`);
-            recentBotReplies.delete(message.body);
-            return;
-        }
-
-        // Skip scheduled messages
+        // Skip scheduled messages (matched by content)
         if (getLastScheduledMessage() && message.body === getLastScheduledMessage()) {
             console.log(`[DEBUG] Skipping scheduled message`);
             return;
@@ -137,16 +129,10 @@ client.on('message_create', async (message) => {
         try {
             const answer = await handleQuery(chatId, message.body, senderName);
             console.log(`[REPLY] ${answer}`);
-            recentBotReplies.add(answer); // Track this reply
             await client.sendMessage(chatId, answer);
-            // Clean up after 10 seconds
-            setTimeout(() => recentBotReplies.delete(answer), 10000);
         } catch (err) {
             console.error('[QUERY Error]', err.message);
-            const errorMsg = 'Sorry, could not process that.';
-            recentBotReplies.add(errorMsg);
-            await client.sendMessage(chatId, errorMsg);
-            setTimeout(() => recentBotReplies.delete(errorMsg), 10000);
+            await client.sendMessage(chatId, 'Sorry, could not process that.');
         }
         return;
     }
@@ -163,9 +149,7 @@ client.on('message_create', async (message) => {
             console.log('[UPDATED] Schedule/reminders changed! Notifying query group.');
             const notification = buildUpdateNotification(result.result);
             if (notification) {
-                recentBotReplies.add(notification);
                 await client.sendMessage(queryGroupId, notification);
-                setTimeout(() => recentBotReplies.delete(notification), 10000);
             }
         }
         return;
