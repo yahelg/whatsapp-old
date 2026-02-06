@@ -27,6 +27,7 @@ const client = new Client({
 
 let monitorGroupId = null;
 let queryGroupId = null;
+const recentBotReplies = new Set(); // Track bot's own messages to avoid loops
 
 const monitorGroupName = process.env.WHATSAPP_GROUP_NAME || null;
 const queryGroupName = process.env.WHATSAPP_QUERY_GROUP || null;
@@ -91,7 +92,6 @@ client.on('ready', async () => {
 
     // Start daily scheduler if query group exists
     if (queryGroupId) {
-        // Daily update at 6:30 AM Israel time (4:30 UTC)
         startScheduler(client, queryGroupId);
     }
 
@@ -100,23 +100,32 @@ client.on('ready', async () => {
 
 // Use message_create to catch ALL messages (including your own)
 client.on('message_create', async (message) => {
-    // Skip all bot's own messages - avoids getContact() crash and loops
-    if (message.fromMe) {
-        return;
-    }
-
-    const chatId = message.from;
+    // For sent messages, use 'to' field; for received, use 'from'
+    const chatId = message.fromMe ? message.to : message.from;
 
     // Handle query group - chat + process for updates
     if (chatId === queryGroupId) {
-        // Skip scheduled messages (matched by content)
+        // Skip bot's own replies to avoid infinite loop
+        if (recentBotReplies.has(message.body)) {
+            console.log(`[DEBUG] Skipping bot's own reply`);
+            recentBotReplies.delete(message.body);
+            return;
+        }
+
+        // Skip scheduled messages
         if (getLastScheduledMessage() && message.body === getLastScheduledMessage()) {
             console.log(`[DEBUG] Skipping scheduled message`);
             return;
         }
 
-        const contact = await message.getContact();
-        const senderName = contact.pushname || contact.name || 'Unknown';
+        // Get sender name - handle potential getContact() failure for lid@ format
+        let senderName = 'Unknown';
+        try {
+            const contact = await message.getContact();
+            senderName = contact.pushname || contact.name || 'Unknown';
+        } catch (err) {
+            console.log(`[DEBUG] getContact failed: ${err.message}`);
+        }
         console.log(`[QUERY] ${senderName}: ${message.body}`);
 
         // First, check if this message contains schedule updates or reminders
@@ -129,18 +138,30 @@ client.on('message_create', async (message) => {
         try {
             const answer = await handleQuery(chatId, message.body, senderName);
             console.log(`[REPLY] ${answer}`);
+            recentBotReplies.add(answer); // Track this reply
             await client.sendMessage(chatId, answer);
+            // Clean up after 10 seconds
+            setTimeout(() => recentBotReplies.delete(answer), 10000);
         } catch (err) {
             console.error('[QUERY Error]', err.message);
-            await client.sendMessage(chatId, 'Sorry, could not process that.');
+            const errorMsg = 'Sorry, could not process that.';
+            recentBotReplies.add(errorMsg);
+            await client.sendMessage(chatId, errorMsg);
+            setTimeout(() => recentBotReplies.delete(errorMsg), 10000);
         }
         return;
     }
 
     // Handle monitor group - only analyze for updates, no response
     if (chatId === monitorGroupId) {
-        const contact = await message.getContact();
-        const senderName = contact.pushname || contact.name || 'Unknown';
+        // Get sender name - handle potential getContact() failure
+        let senderName = 'Unknown';
+        try {
+            const contact = await message.getContact();
+            senderName = contact.pushname || contact.name || 'Unknown';
+        } catch (err) {
+            console.log(`[DEBUG] getContact failed: ${err.message}`);
+        }
         console.log(`[MSG] ${senderName}: ${message.body.substring(0, 50)}...`);
 
         const result = await processMessage(message.body, senderName);
@@ -149,7 +170,9 @@ client.on('message_create', async (message) => {
             console.log('[UPDATED] Schedule/reminders changed! Notifying query group.');
             const notification = buildUpdateNotification(result.result);
             if (notification) {
+                recentBotReplies.add(notification);
                 await client.sendMessage(queryGroupId, notification);
+                setTimeout(() => recentBotReplies.delete(notification), 10000);
             }
         }
         return;
