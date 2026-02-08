@@ -110,6 +110,13 @@ describe('state.js', () => {
             assert.strictEqual(result.location, 'mivneh');
             assert.strictEqual(result.isException, false);
         });
+
+        it('returns "no school" for Saturday (Shabbat)', () => {
+            const saturday = new Date('2026-02-07T10:00:00Z'); // Saturday
+            const result = getLocationForDate(saturday);
+            assert.strictEqual(result.location, 'no school');
+            assert.strictEqual(result.isException, false);
+        });
     });
 
     describe('addException', () => {

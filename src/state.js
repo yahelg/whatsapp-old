@@ -87,6 +87,12 @@ function getLocationForDate(date) {
     const dateStr = date.toISOString().split('T')[0];
 
     const dayName = date.toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase();
+
+    // No school on Saturday (Shabbat)
+    if (dayName === 'saturday') {
+        return { location: 'no school', isException: false };
+    }
+
     const defaultLocation = state.defaultSchedule[dayName] || 'emek';
 
     const exception = state.exceptions.find(e => e.date === dateStr);

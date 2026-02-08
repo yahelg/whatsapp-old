@@ -80,7 +80,7 @@ function startScheduler(client, groupId, testCron = null) {
     whatsappClient = client;
     queryGroupId = groupId;
 
-    // 6:30 AM Israel time
+    // 6:30 AM Israel time, every day
     const cronExpression = testCron || '30 6 * * *';
 
     cron.schedule(cronExpression, () => {
