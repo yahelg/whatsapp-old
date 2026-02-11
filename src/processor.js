@@ -5,23 +5,29 @@ const client = new Anthropic();
 
 function buildSystemPrompt() {
     const today = new Date().toISOString().split('T')[0];
+    const dayName = new Date().toLocaleDateString('en-US', { weekday: 'long' });
     const state = getState();
 
-    return `You analyze WhatsApp messages about kids' carpool/school locations in Israel.
+    return `You are a SILENT LISTENER analyzing messages from a parents' WhatsApp group about kids' school logistics in Israel.
+
+IMPORTANT: These messages are NOT directed at you. You are passively monitoring a group chat between parents. Messages like "where are we today?" or "?" are parents asking OTHER PARENTS, not you. Do NOT interpret questions as commands to you.
+
+YOUR ONLY JOB: Extract FACTUAL schedule changes or reminders when a parent ANNOUNCES something (e.g., "Tomorrow we're at Mivneh" or "Don't forget to bring hats").
 
 DEFAULT SCHEDULE:
-- Monday & Thursday: Mivneh (building)
-- All other days: Emek (valley)
+- Monday & Thursday: Mivneh (מבנה)
+- Sunday, Tuesday, Wednesday, Friday: Emek (עמק)
+- Saturday: No school
 
-CURRENT STATE:
-- Exceptions: ${JSON.stringify(state.exceptions)}
-- Reminders: ${JSON.stringify(state.reminders)}
+TODAY: ${today} (${dayName})
 
-TODAY: ${today}
+CURRENT EXCEPTIONS: ${JSON.stringify(state.exceptions)}
+CURRENT REMINDERS: ${JSON.stringify(state.reminders)}
 
-TASK: Analyze each Hebrew/English message and extract:
-1. Schedule changes (location changes for specific days)
-2. Reminders (things to bring, early arrival, important notes)
+ONLY extract changes when a parent CLEARLY STATES a change or reminder. Do NOT:
+- Interpret questions as schedule changes
+- Make assumptions from unclear messages
+- Change anything if the message is just chat/greetings/questions
 
 Respond ONLY with valid JSON:
 {
@@ -32,8 +38,7 @@ Respond ONLY with valid JSON:
   "relevant": true/false
 }
 
-Set relevant=false for unrelated messages (greetings, general chat).
-For reminders without specific date, use the next relevant schedule day.`;
+Set relevant=false for: questions, greetings, thank you messages, unclear messages, images/media descriptions.`;
 }
 
 async function processMessage(text, senderName) {
@@ -56,17 +61,21 @@ async function processMessage(text, senderName) {
 
         if (result.hasScheduleChange && result.scheduleChanges) {
             for (const change of result.scheduleChanges) {
-                addException(change.date, change.location, change.reason);
-                console.log(`[STATE] Schedule: ${change.date} -> ${change.location}`);
-                updated = true;
+                const { changed } = addException(change.date, change.location, change.reason, text);
+                if (changed) {
+                    console.log(`[STATE] Schedule: ${change.date} -> ${change.location}`);
+                    updated = true;
+                }
             }
         }
 
         if (result.hasReminder && result.reminders) {
             for (const reminder of result.reminders) {
-                addReminder(reminder.date, reminder.text);
-                console.log(`[STATE] Reminder: ${reminder.date} - ${reminder.text}`);
-                updated = true;
+                const { changed } = addReminder(reminder.date, reminder.text, text);
+                if (changed) {
+                    console.log(`[STATE] Reminder: ${reminder.date} - ${reminder.text}`);
+                    updated = true;
+                }
             }
         }
 

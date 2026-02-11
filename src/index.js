@@ -3,10 +3,32 @@ require('dotenv').config();
 const { Client, LocalAuth } = require('whatsapp-web.js');
 const qrcode = require('qrcode-terminal');
 const path = require('path');
+const fs = require('fs');
 const { processMessage } = require('./processor');
 const { getState } = require('./state');
 const { handleQuery } = require('./query');
 const { startScheduler, getLastScheduledMessage, buildUpdateNotification } = require('./scheduler');
+
+const LOG_FILE = path.join(__dirname, '..', 'monitor_log.json');
+
+function loadLog() {
+    try {
+        if (fs.existsSync(LOG_FILE)) {
+            return JSON.parse(fs.readFileSync(LOG_FILE, 'utf8'));
+        }
+    } catch (err) {
+        console.error('Error loading log:', err.message);
+    }
+    return [];
+}
+
+function appendLog(entry) {
+    const log = loadLog();
+    log.push(entry);
+    // Keep last 500 messages
+    if (log.length > 500) log.splice(0, log.length - 500);
+    fs.writeFileSync(LOG_FILE, JSON.stringify(log, null, 2));
+}
 
 // Check for API key
 if (!process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY === 'your_api_key_here') {
@@ -154,6 +176,17 @@ client.on('message_create', async (message) => {
 
     // Handle monitor group - only analyze for updates, no response
     if (chatId === monitorGroupId) {
+        // Skip non-text messages (images, stickers, videos, etc.)
+        if (message.hasMedia || message.type !== 'chat') {
+            console.log(`[MSG] Skipping non-text message (type: ${message.type})`);
+            return;
+        }
+
+        // Skip empty messages
+        if (!message.body || message.body.trim() === '') {
+            return;
+        }
+
         // Get sender name - handle potential getContact() failure
         let senderName = 'Unknown';
         try {
@@ -162,9 +195,23 @@ client.on('message_create', async (message) => {
         } catch (err) {
             console.log(`[DEBUG] getContact failed: ${err.message}`);
         }
-        console.log(`[MSG] ${senderName}: ${message.body.substring(0, 50)}...`);
+
+        const msgText = message.body.substring(0, 100);
+        console.log(`[MSG] ${senderName}: ${msgText}...`);
+
+        // Log message for debugging
+        const logEntry = {
+            timestamp: new Date().toISOString(),
+            sender: senderName,
+            text: message.body
+        };
 
         const result = await processMessage(message.body, senderName);
+
+        // Add result to log entry
+        logEntry.analyzed = result.result || null;
+        logEntry.stateChanged = result.updated || false;
+        appendLog(logEntry);
 
         if (result.updated && queryGroupId) {
             console.log('[UPDATED] Schedule/reminders changed! Notifying query group.');

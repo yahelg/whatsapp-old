@@ -40,40 +40,50 @@ function saveState(state) {
     fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2));
 }
 
-function addException(date, location, reason) {
+function addException(date, location, reason, originalMessage = null) {
     const state = loadState();
-    state.exceptions = state.exceptions.filter(e => e.date !== date);
-    state.exceptions.push({ date, location, reason });
 
-    // Keep only future/recent exceptions
+    // Check if this exact exception already exists (prevent duplicates)
+    const existing = state.exceptions.find(e => e.date === date);
+    if (existing && existing.location === location) {
+        console.log(`[STATE] Exception already exists: ${date} -> ${location}`);
+        return { state, changed: false };
+    }
+
+    state.exceptions = state.exceptions.filter(e => e.date !== date);
+    state.exceptions.push({ date, location, reason, originalMessage, addedAt: new Date().toISOString() });
+
+    // Keep only future/recent exceptions (compare date strings to avoid timezone issues)
     const cutoff = new Date();
     cutoff.setDate(cutoff.getDate() - 7);
-    state.exceptions = state.exceptions.filter(e => new Date(e.date) >= cutoff);
+    const cutoffStr = cutoff.toISOString().split('T')[0];
+    state.exceptions = state.exceptions.filter(e => e.date >= cutoffStr);
 
     state.lastMessage = reason;
     saveState(state);
-    return state;
+    return { state, changed: true };
 }
 
-function addReminder(date, text) {
+function addReminder(date, text, originalMessage = null) {
     const state = loadState();
 
     // Check for duplicate (same date and text)
     const exists = state.reminders.some(r => r.date === date && r.text === text);
     if (exists) {
         console.log(`[STATE] Reminder already exists: ${date} - ${text}`);
-        return state;
+        return { state, changed: false };
     }
 
-    state.reminders.push({ date, text, addedAt: new Date().toISOString() });
+    state.reminders.push({ date, text, originalMessage, addedAt: new Date().toISOString() });
 
-    // Keep only future/recent reminders
+    // Keep only future/recent reminders (compare date strings to avoid timezone issues)
     const cutoff = new Date();
     cutoff.setDate(cutoff.getDate() - 1);
-    state.reminders = state.reminders.filter(r => new Date(r.date) >= cutoff);
+    const cutoffStr = cutoff.toISOString().split('T')[0];
+    state.reminders = state.reminders.filter(r => r.date >= cutoffStr);
 
     saveState(state);
-    return state;
+    return { state, changed: true };
 }
 
 function getRemindersForDate(date) {
