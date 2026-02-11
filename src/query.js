@@ -1,5 +1,5 @@
 const Anthropic = require('@anthropic-ai/sdk');
-const { getState, getConversationHistory, addToHistory } = require('./state');
+const { getState, getConversationHistory, addToHistory, getLocationForDate } = require('./state');
 const { getWeekForecast } = require('./weather');
 
 const client = new Anthropic();
@@ -16,11 +16,8 @@ function buildSystemPrompt(weatherForecast) {
         const dateStr = d.toISOString().split('T')[0];
         const dayName = d.toLocaleDateString('en-US', { weekday: 'long' });
 
-        // Check for exception
-        const exception = state.exceptions.find(e => e.date === dateStr);
-        const defaultDay = d.toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase();
-        const defaultLoc = state.defaultSchedule[defaultDay] || 'emek';
-        const location = exception ? exception.location : defaultLoc;
+        // Use getLocationForDate which handles Saturday and exceptions correctly
+        const locationInfo = getLocationForDate(d);
 
         // Check for reminders
         const reminders = state.reminders.filter(r => r.date === dateStr);
@@ -28,9 +25,9 @@ function buildSystemPrompt(weatherForecast) {
         weekSchedule.push({
             date: dateStr,
             dayEn: dayName,
-            location,
-            isException: !!exception && exception.location !== defaultLoc,
-            exceptionReason: exception?.reason,
+            location: locationInfo.location,
+            isException: locationInfo.isException,
+            exceptionReason: locationInfo.reason,
             reminders: reminders.map(r => r.text)
         });
     }
@@ -51,7 +48,8 @@ ${weekSchedule.map(d => {
 
 DEFAULT SCHEDULE (when no exceptions):
 - Monday & Thursday: Mivneh (building)
-- Other days: Emek (valley)`;
+- Sunday, Tuesday, Wednesday, Friday: Emek (valley)
+- Saturday: No school (Shabbat)`;
 
     if (weatherForecast) {
         prompt += `\n\nWEATHER FORECAST (Jerusalem):\n${weatherForecast}`;
