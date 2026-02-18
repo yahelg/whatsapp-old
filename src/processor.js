@@ -4,8 +4,15 @@ const { addException, addReminder, getState } = require('./state');
 const client = new Anthropic();
 
 function buildSystemPrompt() {
-    const today = new Date().toISOString().split('T')[0];
-    const dayName = new Date().toLocaleDateString('en-US', { weekday: 'long' });
+    const todayDate = new Date();
+    const today = todayDate.toISOString().split('T')[0];
+    const dayName = todayDate.toLocaleDateString('en-US', { weekday: 'long' });
+
+    const tomorrowDate = new Date(todayDate);
+    tomorrowDate.setDate(todayDate.getDate() + 1);
+    const tomorrow = tomorrowDate.toISOString().split('T')[0];
+    const tomorrowDayName = tomorrowDate.toLocaleDateString('en-US', { weekday: 'long' });
+
     const state = getState();
 
     return `You are a SILENT LISTENER analyzing messages from a parents' WhatsApp group about kids' school logistics in Israel.
@@ -20,6 +27,9 @@ DEFAULT SCHEDULE:
 - Saturday: No school
 
 TODAY: ${today} (${dayName})
+TOMORROW: ${tomorrow} (${tomorrowDayName})
+
+DATE MAPPING: When the message says "היום" (today) use ${today}. When it says "מחר" (tomorrow) use ${tomorrow}.
 
 CURRENT EXCEPTIONS: ${JSON.stringify(state.exceptions)}
 CURRENT REMINDERS: ${JSON.stringify(state.reminders)}
