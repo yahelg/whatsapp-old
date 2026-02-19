@@ -3,8 +3,8 @@ const { addException, addReminder, getState } = require('./state');
 
 const client = new Anthropic();
 
-function buildSystemPrompt() {
-    const todayDate = new Date();
+function buildSystemPrompt(referenceDate = new Date()) {
+    const todayDate = new Date(referenceDate);
     const today = todayDate.toISOString().split('T')[0];
     const dayName = todayDate.toLocaleDateString('en-US', { weekday: 'long' });
 
@@ -51,22 +51,25 @@ Respond ONLY with valid JSON:
 Set relevant=false for: questions, greetings, thank you messages, unclear messages, images/media descriptions.`;
 }
 
-async function processMessage(text, senderName) {
+async function processMessage(text, senderName, referenceDate = new Date()) {
     try {
         const response = await client.messages.create({
-            model: 'claude-3-haiku-20240307',
+            model: 'claude-sonnet-4-6',
             max_tokens: 512,
-            system: buildSystemPrompt(),
+            system: buildSystemPrompt(referenceDate),
             messages: [{
                 role: 'user',
                 content: `Message from ${senderName}:\n${text}`
             }]
         });
 
-        const content = response.content[0].text.trim();
-        console.log(`[API] Response: ${content}`);
+        const raw = response.content[0].text.trim();
+        console.log(`[API] Response: ${raw}`);
 
-        const result = JSON.parse(content);
+        // Extract the JSON object, ignoring any surrounding markdown or prose
+        const jsonMatch = raw.match(/\{[\s\S]*\}/);
+        if (!jsonMatch) throw new Error(`No JSON object found in response: ${raw}`);
+        const result = JSON.parse(jsonMatch[0]);
         let updated = false;
 
         if (result.hasScheduleChange && result.scheduleChanges) {
@@ -97,4 +100,4 @@ async function processMessage(text, senderName) {
     }
 }
 
-module.exports = { processMessage };
+module.exports = { processMessage, buildSystemPrompt };
