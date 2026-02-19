@@ -1,0 +1,226 @@
+[
+  {
+    "timestamp": "2026-02-12T08:28:09.720Z",
+    "sender": "רות פלד גור",
+    "text": "https://www.jerusalem.muni.il/he/city/yakir/2022/yitzhak-lifshitz/ \nהיום אנחנו זוכים להרצאה על בית הנשיא. מפי דוקטור ליפשיץ, שהיה רופא הכנסת.",
+    "analyzed": null,
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-12T12:49:12.986Z",
+    "sender": "Shakedora",
+    "text": "מזכירה שמחר נפגש *במבנה* 🏠🏡 \n\nלא לשכוח להביא:\n\nציוד לשיעור תורה- ספר בראשית ומחברת סיפורי בריאה. \nציוד לשיעור עברית- מחברת עברית, חוברת מה עושים, וחוברת קסם וחברים 3.\n\nשימו ❤️ שמחר נתחיל את קסם וחברים 3 🌱🌱",
+    "analyzed": {
+      "hasScheduleChange": true,
+      "scheduleChanges": [
+        {
+          "date": "2026-02-13",
+          "location": "mivneh",
+          "reason": "Location changed to mivneh"
+        }
+      ],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-02-13",
+          "text": "Bring the following for class:\n- Book of Genesis and creation story notebook for Torah lesson\n- Hebrew notebook, 'What do we do?' workbook, and 'Magic and Friends 3' workbook"
+        }
+      ],
+      "relevant": true
+    },
+    "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-12T18:39:06.740Z",
+    "sender": "רות פלד גור",
+    "text": "הורים יקרים, \nביום חמישי הקרוב נצא להצגה ׳הגשם של סבא אהרון׳ בתיאטרון הקרון. 💃🕺\nהיום חילקנו אישורי יציאה 🫶",
+    "analyzed": {
+      "hasScheduleChange": true,
+      "scheduleChanges": [
+        {
+          "date": "2026-02-13",
+          "location": "mivneh",
+          "reason": "Field trip to see the play 'Saba Aharon's Rain' at the Karon Theater"
+        }
+      ],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": true
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-13T09:34:30.019Z",
+    "sender": "Shakedora",
+    "text": "מוזמנים לאסוף מאולם הספורט",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-02-13",
+          "text": "Collect from the sports hall"
+        }
+      ],
+      "relevant": true
+    },
+    "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-14T17:38:40.472Z",
+    "sender": "Shakedora",
+    "text": "אמהות ואבות יקרים ויקרות, \nבדומה להיום, מחר צפוי זיהום אוויר כבד. \nלכן לצערנו נעביר את היום למבנה 🏠🏠\n\nאנא אשרו באימוג׳י שקראתם",
+    "analyzed": {
+      "hasScheduleChange": true,
+      "scheduleChanges": [
+        {
+          "date": "2026-02-15",
+          "location": "mivneh",
+          "reason": "Due to expected heavy air pollution, the location for tomorrow is changed to Mivneh"
+        }
+      ],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": true
+    },
+    "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-15T05:48:52.212Z",
+    "sender": "רות פלד גור",
+    "text": "בוקר טוב. \nנשמח אם מישהו יוכל לקחת את המגבות של הכיתה לכביסה",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "hasReminder": false,
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-16T10:44:10.064Z",
+    "sender": "רות פלד גור",
+    "text": "היום תרגלנו בחוברת חשבון את עמודים 79-80 , מי שלא סיים, משלים בבית.",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-02-16",
+          "text": "Complete pages 79-80 in the math workbook at home if not finished in class today."
+        }
+      ],
+      "relevant": true
+    },
+    "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-17T05:19:13.908Z",
+    "sender": "רות פלד גור",
+    "text": "בוקר טוב\nהיום בעמק 🫎",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "hasReminder": false,
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-17T08:11:36.074Z",
+    "sender": "רות פלד גור",
+    "text": "בגלל האובך אנחנו חוזרים למבנה עוד כחצי שעה",
+    "analyzed": {
+      "hasScheduleChange": true,
+      "scheduleChanges": [
+        {
+          "date": "2026-02-17",
+          "location": "mivneh",
+          "reason": "Due to heavy fog, we're returning to Mivneh in about half an hour"
+        }
+      ],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": true
+    },
+    "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-17T13:04:33.411Z",
+    "sender": "רות פלד גור",
+    "text": "בשל האובך והרוחות מחר, ניפגש במבנה 🏫 \n\nבנוסף נשמח לקבל לכיתה כדורי טניס 🎾 שלא בשימוש בבית, לשיעורי הספורט.",
+    "analyzed": {
+      "hasScheduleChange": true,
+      "scheduleChanges": [
+        {
+          "date": "2026-02-17",
+          "location": "mivneh",
+          "reason": "Due to heavy fog, we're meeting at Mivneh"
+        }
+      ],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-02-17",
+          "text": "Please bring any unused tennis balls to class for PE lessons"
+        }
+      ],
+      "relevant": true
+    },
+    "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-18T08:35:07.333Z",
+    "sender": "רות פלד גור",
+    "text": "תודה רבה לכולם על היוזמה והביצוע. ריגשתם וריגשתם מאוד מאוד..!",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "hasReminder": false,
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-18T14:47:43.293Z",
+    "sender": "הדס קנטי",
+    "text": "קולורבי לארוחת צהריים🌱",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "hasReminder": false,
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-18T19:38:05.687Z",
+    "sender": "רות פלד גור",
+    "text": "תזכורת 📝 \nמחר יוצאים להצגה. \nאין צורך בציוד לימודי.",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-02-19",
+          "text": "Going to a play tomorrow, no need to bring school supplies."
+        }
+      ],
+      "relevant": true
+    },
+    "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-19T05:02:37.501Z",
+    "sender": "רות פלד גור",
+    "text": "לכל השואלים, \nנצא להצגה אחרי ארוחת בוקר במבנה. \nציוד להיום \n- בקבוק מים \n- ⁠ארוחת בוקר\n- ⁠קלמר",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-02-19",
+          "text": "Going to a play after morning snack at Mivneh. Bring: water bottle, morning snack, pencil case."
+        }
+      ],
+      "relevant": true
+    },
+    "stateChanged": true
+  }
+]
