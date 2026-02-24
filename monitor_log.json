@@ -414,5 +414,169 @@
       "relevant": true
     },
     "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-23T05:18:43.000Z",
+    "sender": "רינה חושינסקי",
+    "group": "גן פלג 2025-2026",
+    "text": "בוקר טוב נשמח למחר לגרעיני אבוקדו וצנצנות קטנות ריקות",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-02-24",
+          "text": "Please bring: avocado pits and small empty jars for tomorrow."
+        }
+      ],
+      "relevant": true
+    },
+    "stateChanged": true,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-23T05:24:09.000Z",
+    "sender": "Naama Ben Hamo",
+    "group": "גן פלג 2025-2026",
+    "text": "צנצנות זכוכית?\nקצת קשוח מהיום למחר🤔",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-23T05:24:30.000Z",
+    "sender": "Naama Ben Hamo",
+    "group": "גן פלג 2025-2026",
+    "text": "בוקר אור",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-23T05:29:10.000Z",
+    "sender": "רינה חושינסקי",
+    "group": "גן פלג 2025-2026",
+    "text": "יש לי",
+    "analyzed": null,
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-23T05:29:34.000Z",
+    "sender": "רינה חושינסקי",
+    "group": "גן פלג 2025-2026",
+    "text": "למי שיש שיביא",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-23T17:40:59.000Z",
+    "sender": "Rebecca Z",
+    "group": "Gan Shelanu announcements",
+    "text": "There is no photographic evidence, but this afternoon a bunch of kids helped me make chocolate hamantashen dough and chocolate \"wacky cake\" that will be mashed up into filling. We have been going over a short version of the story (we edited out Vashti, though it had been fun talking about how she stood up to a powerful man to say she can make decisions for herself). The kids know to make noise when they hear Haman's name and like having a reason to shout \"go away!\" in context (since we leave out the detail about being hanged and just say he was sent away). In yoga today, Einat had animal masks to connect with animal poses.",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-23T17:42:25.000Z",
+    "sender": "Rebecca Z",
+    "group": "Gan Shelanu announcements",
+    "text": "*INFORMATION ABOUT NEXT WEEK* Sunday is dress up day. Please send your child's costume in a well-labeled bag, with each item well-labeled, and bonus points for attaching a list of what's included in the bag.  Make sure the costumes fits, is something your child will be comfortable in, and try to limit props (ie it'd be great if their hands are free).  Did we mention that everything should be well labeled???  Please keep in mind that we'll be changing 33 kids in and out of costumes, and if we can't do this relatively quickly and easily, but the time we get to kids 30-33, kids 1-5 will be having meltdowns.  Usually we do okay though.  At the end of the day please be sure to take home the costume.",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-03-01",
+          "text": "Costume day (Sunday): Send costume in a well-labeled bag, with each item labeled (consider including a contents list). Ensure it fits, is comfortable, and minimize props (free hands preferred). Take the costume home at end of day."
+        }
+      ],
+      "relevant": true
+    },
+    "stateChanged": true,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-23T17:42:47.000Z",
+    "sender": "Rebecca Z",
+    "group": "Gan Shelanu announcements",
+    "text": "We will attempt to get a picture of your child in costume before they demand we take it off, or strip somewhere in gan without telling us.",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-23T17:43:43.000Z",
+    "sender": "Rebecca Z",
+    "group": "Gan Shelanu announcements",
+    "text": "We are working out the full schedule for Sunday, but at least some kids will visit Gan Hamania. Lunch with be Purim Seudah with all the kids together (in crowns, of course).",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-03-01",
+          "text": "Sunday: At least some kids will visit Gan Hamania. Lunch will be a Purim Seudah together (kids in crowns). Full schedule still being worked out."
+        }
+      ],
+      "relevant": true
+    },
+    "stateChanged": true,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-23T17:45:44.000Z",
+    "sender": "Rebecca Z",
+    "group": "Gan Shelanu announcements",
+    "text": "*Monday* is pajama day! If your child only has onesie pajamas (which make diaper changing/going to the bathroom in gan hard), we suggest convincing them that some other set of pants and a shirt are pajamas. Toddlers will believe anything if you say it right. On Monday the kids will exchange mishloach manot with each other (that they will make in gan). Reminder that on Monday gan ends at *15:45* because of Taanit Esther.",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-03-02",
+          "text": "Pajama day. Kids exchange mishloach manot (made in gan). Gan ends early at 15:45 (Taanit Esther)."
+        }
+      ],
+      "relevant": true
+    },
+    "stateChanged": true,
+    "backfilled": true
   }
 ]
