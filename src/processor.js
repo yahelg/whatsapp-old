@@ -59,7 +59,7 @@ Set relevant=false for: questions, greetings, thank you messages, unclear messag
 async function processMessage(text, senderName, referenceDate = new Date(), source = null) {
     try {
         const response = await client.messages.create({
-            model: 'claude-sonnet-4-6',
+            model: 'claude-opus-4-6',
             max_tokens: 512,
             system: buildSystemPrompt(referenceDate),
             messages: [{

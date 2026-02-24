@@ -89,7 +89,7 @@ async function handleQuery(chatId, text, senderName) {
 
     try {
         const response = await client.messages.create({
-            model: 'claude-sonnet-4-6',
+            model: 'claude-opus-4-6',
             max_tokens: 300,
             system: buildSystemPrompt(weatherForecast),
             messages
