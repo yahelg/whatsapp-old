@@ -6,6 +6,10 @@ const client = new Anthropic();
 
 function buildSystemPrompt(weatherForecast) {
     const today = new Date();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(today.getDate() + 1);
+    const tomorrowStr = tomorrow.toISOString().split('T')[0];
+    const tomorrowDayName = tomorrow.toLocaleDateString('en-US', { weekday: 'long' });
     const state = getState();
 
     // Build week schedule with current info
@@ -37,6 +41,7 @@ function buildSystemPrompt(weatherForecast) {
 You are a helpful assistant for a kids' carpool group. You answer questions about the schedule.
 
 TODAY: ${today.toISOString().split('T')[0]} (${today.toLocaleDateString('en-US', { weekday: 'long' })})
+TOMORROW: ${tomorrowStr} (${tomorrowDayName})
 
 SCHEDULE FOR THE NEXT 7 DAYS:
 ${weekSchedule.map(d => {

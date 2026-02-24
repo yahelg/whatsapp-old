@@ -29,8 +29,6 @@ DEFAULT SCHEDULE:
 TODAY: ${today} (${dayName})
 TOMORROW: ${tomorrow} (${tomorrowDayName})
 
-DATE MAPPING: When the message says "היום" (today) use ${today}. When it says "מחר" (tomorrow) use ${tomorrow}.
-
 CURRENT EXCEPTIONS: ${JSON.stringify(state.exceptions)}
 CURRENT REMINDERS: ${JSON.stringify(state.reminders)}
 
@@ -39,7 +37,12 @@ ONLY extract changes when a parent CLEARLY STATES a change or reminder. Do NOT:
 - Make assumptions from unclear messages
 - Change anything if the message is just chat/greetings/questions
 
-For long messages (more than 1-2 sentences), extract only the key actionable information and write a brief summary in the reminder text — do not copy the full message.
+For long messages (more than 1-2 sentences), extract only the key actionable information and write a brief summary in the reminder text — do not copy the full message. Do NOT use the words "today" or "tomorrow" in the reminder text — the date field already captures when it applies.
+
+CRITICAL DATE RULES — apply these exactly when setting the "date" field:
+1. "היום" / "today" / something happening now → "${today}"
+2. "מחר" / "למחר" / "tomorrow" / next day → "${tomorrow}"
+3. NEVER output ${today} as the date when the message uses "מחר" or "tomorrow".
 
 Respond ONLY with valid JSON:
 {
