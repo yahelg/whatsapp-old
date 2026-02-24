@@ -39,6 +39,8 @@ ONLY extract changes when a parent CLEARLY STATES a change or reminder. Do NOT:
 - Make assumptions from unclear messages
 - Change anything if the message is just chat/greetings/questions
 
+For long messages (more than 3-4 sentences), extract only the key actionable information and write a brief summary in the reminder text — do not copy the full message.
+
 Respond ONLY with valid JSON:
 {
   "hasScheduleChange": true/false,

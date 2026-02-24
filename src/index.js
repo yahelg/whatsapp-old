@@ -47,12 +47,61 @@ const client = new Client({
     }
 });
 
-let monitorGroupId = null;
+let monitorGroupIds = new Set();
 let queryGroupId = null;
 const recentBotReplies = new Set(); // Track bot's own messages to avoid loops
 
 const monitorGroupName = process.env.WHATSAPP_GROUP_NAME || null;
 const queryGroupName = process.env.WHATSAPP_QUERY_GROUP || null;
+// Comma-separated list of additional groups to monitor (no response, just log)
+const extraGroupNames = process.env.WHATSAPP_EXTRA_GROUPS
+    ? process.env.WHATSAPP_EXTRA_GROUPS.split(',').map(s => s.trim()).filter(Boolean)
+    : [];
+
+async function backfillGroupMessages(chat, groupName) {
+    console.log(`[BACKFILL] Fetching recent messages from "${groupName}"...`);
+    try {
+        const messages = await chat.fetchMessages({ limit: 5 });
+        for (const message of messages) {
+            if (message.hasMedia || message.type !== 'chat') continue;
+            if (!message.body || !message.body.trim()) continue;
+
+            // Reload log each iteration to avoid re-processing newly appended entries
+            const log = loadLog();
+            const alreadyLogged = log.some(e =>
+                e.text === message.body &&
+                Math.abs(new Date(e.timestamp) - new Date(message.timestamp * 1000)) < 60000
+            );
+            if (alreadyLogged) continue;
+
+            let senderName = 'Unknown';
+            try {
+                const contact = await message.getContact();
+                senderName = contact.pushname || contact.name || 'Unknown';
+            } catch (err) {
+                console.log(`[DEBUG] getContact failed: ${err.message}`);
+            }
+
+            console.log(`[BACKFILL] ${senderName}: ${message.body.substring(0, 80)}...`);
+            const result = await processMessage(
+                message.body, senderName, new Date(message.timestamp * 1000)
+            );
+
+            appendLog({
+                timestamp: new Date(message.timestamp * 1000).toISOString(),
+                sender: senderName,
+                group: groupName,
+                text: message.body,
+                analyzed: result.result || null,
+                stateChanged: result.updated || false,
+                backfilled: true
+            });
+        }
+        console.log(`[BACKFILL] Done for "${groupName}"`);
+    } catch (err) {
+        console.error(`[BACKFILL] Error for "${groupName}":`, err.message);
+    }
+}
 
 client.on('qr', (qr) => {
     console.log('\nScan this QR code with your phone:\n');
@@ -78,15 +127,28 @@ client.on('ready', async () => {
     const chats = await client.getChats();
     const groups = chats.filter(c => c.isGroup);
 
-    // Find monitor group (exact match only)
+    // Find primary monitor group (exact match only)
     if (monitorGroupName) {
         const searchName = monitorGroupName.trim().normalize('NFC');
         const group = groups.find(g => g.name.trim().normalize('NFC') === searchName);
         if (group) {
-            monitorGroupId = group.id._serialized;
+            monitorGroupIds.add(group.id._serialized);
             console.log(`\nMonitor group: "${group.name}"`);
         } else {
             console.log(`\nWarning: Monitor group "${monitorGroupName}" not found (exact match required)`);
+        }
+    }
+
+    // Find extra monitor groups and backfill recent messages
+    for (const extraName of extraGroupNames) {
+        const searchName = extraName.trim().normalize('NFC');
+        const group = groups.find(g => g.name.trim().normalize('NFC') === searchName);
+        if (group) {
+            monitorGroupIds.add(group.id._serialized);
+            console.log(`Extra monitor group: "${group.name}"`);
+            await backfillGroupMessages(group, group.name);
+        } else {
+            console.log(`Warning: Extra monitor group "${extraName}" not found (exact match required)`);
         }
     }
 
@@ -105,7 +167,7 @@ client.on('ready', async () => {
         }
     }
 
-    if (!monitorGroupId && !queryGroupId) {
+    if (monitorGroupIds.size === 0 && !queryGroupId) {
         console.log('\nNo groups configured. Available groups:');
         groups.forEach(c => console.log(`  - ${c.name}`));
         console.log('\nSet WHATSAPP_GROUP_NAME and/or WHATSAPP_QUERY_GROUP in .env');
@@ -174,8 +236,8 @@ client.on('message_create', async (message) => {
         return;
     }
 
-    // Handle monitor group - only analyze for updates, no response
-    if (chatId === monitorGroupId) {
+    // Handle monitor groups - only analyze for updates, no response
+    if (monitorGroupIds.has(chatId)) {
         // Skip non-text messages (images, stickers, videos, etc.)
         if (message.hasMedia || message.type !== 'chat') {
             console.log(`[MSG] Skipping non-text message (type: ${message.type})`);

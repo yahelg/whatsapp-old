@@ -222,5 +222,197 @@
       "relevant": true
     },
     "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-19T10:14:21.647Z",
+    "sender": "רות פלד גור",
+    "text": "אנחנו בדרך חזרה, היתה הצגה נהדרת..!",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-19T18:00:18.109Z",
+    "sender": "רות פלד גור",
+    "text": "היתה לנו היום הצגה מצחיקה ויפה, כל האולם שורין במיוחד עבור בית הספר, וזה יצר תחושה אינטימית ומרגשת. \nכל הילדים צחקו והשתתפו. \nאבל בסיום ההצגה אמרו שהיה ׳משעמם׳ 🤷‍♀️ \nאנשי התיאטרון התפעלו מהבגרות והנימוס של כולם 😇\n\nמה אפשר לשאול בבית? \n❓עם איזו דמות היית רוצה להתחלף?\n❓מה הית עושה שונה בתפאורה? \n❓איך בנו את התפאורה? \n❓באיזו עוצמה מדברים באוטובוס? \n❓מה מותר לעשות כשצופים בהצגה?\n",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-21T16:28:26.178Z",
+    "sender": "Shakedora",
+    "text": "הורים יקרים,\n\nלאור נסיבות בלתי צפויות שנוצרו בימים האחרונים, נאלץ לצערנו *לבטל את האירוע* של סיום תקופת משחקים שתוכנן להתקיים מחר.\n\nהיה לנו חשוב מאוד להיפגש וליצור זמן משותף ומשמעותי יחד, ולכן אנחנו מאוכזבות שנדרשנו לקבל את ההחלטה הזו.\n\nנעדכן בהקדם לגבי מועד חלופי. \n\nממש מצטערות על הרגע האחרון. \nתודה על ההבנה והגמישות 🤍\n\nבנוסף, מחר שתינו לא נהיה יחד עם הכיתה, ברגע שימצא מחליף, נעדכן. \n\nהלימודים יתקיימו כרגיל מחר בעמק 🌳🌳 \n\nאנא אשרו באימוג׳י שקיבלתם את ההודעה!",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [
+        {
+          "date": "2026-02-22",
+          "text": "Celebration of the game projects has been CANCELLED. A new date will be announced. Both teachers will be absent — a substitute will be found and announced. School is at Emek as usual (default schedule)."
+        }
+      ],
+      "relevant": true
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-21T16:29:46.083Z",
+    "sender": "Shakedora",
+    "text": "בוטל לבנתיים ❌\nנעדכן במועד חלופי בהקדם",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": true
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-21T17:12:44.940Z",
+    "sender": "Shakedora",
+    "text": "שכחתי לכתוב- מחר מתחיל שבוע פורים! \n\nמחר יום ספורטיבי ⛹️‍♀️🏋️🏊🏽‍♂️🏄‍♀️🏇\n\nשימו לב להגיע לבושים בהתאם לכללים של לבוש בעמק- מכנסיים ארוכים, נעליים סגורות 🙏🏼",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-02-22",
+          "text": "Purim week begins! Tomorrow is a sports day ⛹️. Dress accordingly but follow Emek dress code: long pants, closed shoes."
+        }
+      ],
+      "relevant": true
+    },
+    "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-21T17:35:58.925Z",
+    "sender": "Shakedora",
+    "text": "*אנשי צוות בכיתה מחר:*\nאלה רותי ועדן עד 10:00. \nחזקי, אלה ועדן 10:00-14:30.",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-21T17:48:11.066Z",
+    "sender": "רות פלד גור",
+    "text": "ציוד למחר: \nכובע 🧢 \nמים 💧 \nארוחת בוקר 🍳 \nקלמר מצוייד ✏️ \nחוברת חשבון 🧮 \nספר קריאה 📖",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-02-22",
+          "text": "Bring tomorrow: hat 🧢, water 💧, breakfast 🍳, equipped pencil case ✏️, math workbook 🧮, reading book 📖"
+        }
+      ],
+      "relevant": true
+    },
+    "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-21T19:02:18.929Z",
+    "sender": "Shakedora",
+    "text": "אמהות ואבות יקרים ויקרות! \nבשבוע שחלף כבר סיפרנו לילדים והילדות על אורית- המחנכת שתחליף אותי עד סוף כיתה ב׳ 💜 \n\nאני צפויה לצאת לחופשת לידה בשבוע הבא! \n\nאורית תכנס בצורה הדרגתית כבר השבוע, להכיר את הילדות והילדים בנחת. \nהיא תלמד עברית (קיבלה תמונת מצב מלאה ומפורטת על כל ילדה וילד), סיפורי בריאה ותחנך את הכיתה בשותפות מלאה עם רות. \n\nבימים הקרובים היא תצטרף לקבוצה ותספר לכם על עצמה.\n\nבשבוע הקרוב אני אעשה פרידה אישית מכל ילדה וילד ❤️‍🩹\n\nשלכם, \nשקד",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-23T11:37:31.748Z",
+    "sender": "רות פלד גור",
+    "text": "הורים יקרים, \nלצורך תרגיל ארצי של למידה מרחוק, מחר נבקש להצטרף לזום של 10 דקות בשעה 18:30-18:40. \nנשלח קישור לזום מחר לקראת המפגש. \nיש להגיע עם הסיסמה וקוד המשתמש לאתרים השונים לצורך בדיקה של המערכת בבית.",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-02-24",
+          "text": "National distance learning drill: join a 10-minute Zoom at 18:30–18:40. A Zoom link will be sent tomorrow before the session. Have your passwords and usernames for the various websites ready to test the system at home."
+        }
+      ],
+      "relevant": true
+    },
+    "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-23T12:24:33.138Z",
+    "sender": "רות פלד גור",
+    "text": "הורים יקרים, \n\nימי ההתבוננות ממש לפנינו, מצרפות לו״ז, מוזמנים להשתבץ לנוחיותכם. מבקשות להגיע ככל הניתן ללא אחים. \n\nhttps://docs.google.com/document/d/1gMQPTCWu29KR9mX1XENzOSsv6BOtQkwiuIqEYxITlJg/edit?usp=drivesdk\n\nמחר הילדים יפגשו בפעם הראשונה את אורית, ההתרגשות גדולה. \n\nמחר יום התחפשות למפורסמים, מוזמנים לפרש כרצונכם.",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-02-24",
+          "text": "Costume day – dress as a famous person (interpret freely). Also, kids will meet Orit for the first time tomorrow. Parents are invited to sign up for observation days (ימי התבוננות) via the linked schedule – please come without siblings if possible."
+        }
+      ],
+      "relevant": true
+    },
+    "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-23T12:29:05.009Z",
+    "sender": "רות פלד גור",
+    "text": "לקראת חגיגות פורים, נשמח לעזרה עם מצרכים לפסטיבל, ולהכנת משלוחי מנות לבית אבות. \nמבקשות להביא את המצרכים ביום חמישי 🙏",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-02-26",
+          "text": "Please bring ingredients/supplies for the Purim festival and mishloach manot for a nursing home – bring on Thursday."
+        }
+      ],
+      "relevant": true
+    },
+    "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-23T17:54:08.994Z",
+    "sender": "רות פלד גור",
+    "text": "*מחר בשל תרגיל רעידת אדמה ארצי נהיה במבנה יחד עם כל כיתות בית הספר*  🏫",
+    "analyzed": {
+      "hasScheduleChange": true,
+      "scheduleChanges": [
+        {
+          "date": "2026-02-24",
+          "location": "mivneh",
+          "reason": "National earthquake drill – all school classes will be at Mivneh tomorrow"
+        }
+      ],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": true
+    },
+    "stateChanged": true
   }
 ]
