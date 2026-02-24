@@ -64,7 +64,7 @@ function addException(date, location, reason, originalMessage = null) {
     return { state, changed: true };
 }
 
-function addReminder(date, text, originalMessage = null) {
+function addReminder(date, text, originalMessage = null, source = null) {
     const state = loadState();
 
     // Check for duplicate (same date and text)
@@ -74,7 +74,7 @@ function addReminder(date, text, originalMessage = null) {
         return { state, changed: false };
     }
 
-    state.reminders.push({ date, text, originalMessage, addedAt: new Date().toISOString() });
+    state.reminders.push({ date, text, source, originalMessage, addedAt: new Date().toISOString() });
 
     // Keep only future/recent reminders (compare date strings to avoid timezone issues)
     const cutoff = new Date();

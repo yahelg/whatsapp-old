@@ -39,7 +39,7 @@ ONLY extract changes when a parent CLEARLY STATES a change or reminder. Do NOT:
 - Make assumptions from unclear messages
 - Change anything if the message is just chat/greetings/questions
 
-For long messages (more than 3-4 sentences), extract only the key actionable information and write a brief summary in the reminder text — do not copy the full message.
+For long messages (more than 1-2 sentences), extract only the key actionable information and write a brief summary in the reminder text — do not copy the full message.
 
 Respond ONLY with valid JSON:
 {
@@ -53,7 +53,7 @@ Respond ONLY with valid JSON:
 Set relevant=false for: questions, greetings, thank you messages, unclear messages, images/media descriptions.`;
 }
 
-async function processMessage(text, senderName, referenceDate = new Date()) {
+async function processMessage(text, senderName, referenceDate = new Date(), source = null) {
     try {
         const response = await client.messages.create({
             model: 'claude-sonnet-4-6',
@@ -86,7 +86,7 @@ async function processMessage(text, senderName, referenceDate = new Date()) {
 
         if (result.hasReminder && result.reminders) {
             for (const reminder of result.reminders) {
-                const { changed } = addReminder(reminder.date, reminder.text, text);
+                const { changed } = addReminder(reminder.date, reminder.text, text, source);
                 if (changed) {
                     console.log(`[STATE] Reminder: ${reminder.date} - ${reminder.text}`);
                     updated = true;

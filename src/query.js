@@ -28,7 +28,7 @@ function buildSystemPrompt(weatherForecast) {
             location: locationInfo.location,
             isException: locationInfo.isException,
             exceptionReason: locationInfo.reason,
-            reminders: reminders.map(r => r.text)
+            reminders: reminders.map(r => r.source ? `[${r.source}] ${r.text}` : r.text)
         });
     }
 

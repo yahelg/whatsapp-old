@@ -43,7 +43,7 @@ function buildDailyMessage(locationInfo, weather, reminders) {
     message += `\nWeather in Jerusalem: ${weather}`;
 
     if (reminders.length > 0) {
-        message += `\nReminders: ${reminders.map(r => r.text).join(', ')}`;
+        message += `\nReminders: ${reminders.map(r => r.source ? `[${r.source}] ${r.text}` : r.text).join(' | ')}`;
     }
 
     return message;

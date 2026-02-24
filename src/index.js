@@ -47,7 +47,7 @@ const client = new Client({
     }
 });
 
-let monitorGroupIds = new Set();
+let monitorGroupSources = new Map(); // chatId → source label
 let queryGroupId = null;
 const recentBotReplies = new Set(); // Track bot's own messages to avoid loops
 
@@ -57,6 +57,14 @@ const queryGroupName = process.env.WHATSAPP_QUERY_GROUP || null;
 const extraGroupNames = process.env.WHATSAPP_EXTRA_GROUPS
     ? process.env.WHATSAPP_EXTRA_GROUPS.split(',').map(s => s.trim()).filter(Boolean)
     : [];
+
+function getSourceLabel(groupName) {
+    if (!groupName || groupName === monitorGroupName) return 'Mabua';
+    const n = groupName.toLowerCase();
+    if (n.includes('פלג') || n.includes('peleg')) return 'Peleg';
+    if (n.includes('shelanu') || n.includes('שלנו')) return 'Gan Shelanu';
+    return groupName;
+}
 
 async function backfillGroupMessages(chat, groupName) {
     console.log(`[BACKFILL] Fetching recent messages from "${groupName}"...`);
@@ -84,7 +92,7 @@ async function backfillGroupMessages(chat, groupName) {
 
             console.log(`[BACKFILL] ${senderName}: ${message.body.substring(0, 80)}...`);
             const result = await processMessage(
-                message.body, senderName, new Date(message.timestamp * 1000)
+                message.body, senderName, new Date(message.timestamp * 1000), getSourceLabel(groupName)
             );
 
             appendLog({
@@ -132,7 +140,7 @@ client.on('ready', async () => {
         const searchName = monitorGroupName.trim().normalize('NFC');
         const group = groups.find(g => g.name.trim().normalize('NFC') === searchName);
         if (group) {
-            monitorGroupIds.add(group.id._serialized);
+            monitorGroupSources.set(group.id._serialized, 'Mabua');
             console.log(`\nMonitor group: "${group.name}"`);
         } else {
             console.log(`\nWarning: Monitor group "${monitorGroupName}" not found (exact match required)`);
@@ -144,7 +152,7 @@ client.on('ready', async () => {
         const searchName = extraName.trim().normalize('NFC');
         const group = groups.find(g => g.name.trim().normalize('NFC') === searchName);
         if (group) {
-            monitorGroupIds.add(group.id._serialized);
+            monitorGroupSources.set(group.id._serialized, getSourceLabel(group.name));
             console.log(`Extra monitor group: "${group.name}"`);
             await backfillGroupMessages(group, group.name);
         } else {
@@ -167,7 +175,7 @@ client.on('ready', async () => {
         }
     }
 
-    if (monitorGroupIds.size === 0 && !queryGroupId) {
+    if (monitorGroupSources.size === 0 && !queryGroupId) {
         console.log('\nNo groups configured. Available groups:');
         groups.forEach(c => console.log(`  - ${c.name}`));
         console.log('\nSet WHATSAPP_GROUP_NAME and/or WHATSAPP_QUERY_GROUP in .env');
@@ -237,7 +245,7 @@ client.on('message_create', async (message) => {
     }
 
     // Handle monitor groups - only analyze for updates, no response
-    if (monitorGroupIds.has(chatId)) {
+    if (monitorGroupSources.has(chatId)) {
         // Skip non-text messages (images, stickers, videos, etc.)
         if (message.hasMedia || message.type !== 'chat') {
             console.log(`[MSG] Skipping non-text message (type: ${message.type})`);
@@ -268,7 +276,7 @@ client.on('message_create', async (message) => {
             text: message.body
         };
 
-        const result = await processMessage(message.body, senderName);
+        const result = await processMessage(message.body, senderName, new Date(), monitorGroupSources.get(chatId));
 
         // Add result to log entry
         logEntry.analyzed = result.result || null;
