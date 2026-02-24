@@ -26,7 +26,8 @@ function buildUpdateNotification(result) {
         for (const reminder of result.reminders) {
             const d = new Date(reminder.date + 'T12:00:00Z');
             const label = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-            lines.push(`Reminder for ${label}: ${reminder.text}`);
+            const sourceTag = reminder.source ? ` [${reminder.source}]` : '';
+            lines.push(`Reminder for ${label}:${sourceTag} ${reminder.text}`);
         }
     }
 
