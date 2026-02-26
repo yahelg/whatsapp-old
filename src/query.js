@@ -1,8 +1,8 @@
-const Anthropic = require('@anthropic-ai/sdk');
+const OpenAI = require('openai');
 const { getState, getConversationHistory, addToHistory, getLocationForDate } = require('./state');
 const { getWeekForecast } = require('./weather');
 
-const client = new Anthropic();
+const client = new OpenAI();
 
 function buildSystemPrompt(weatherForecast) {
     const today = new Date();
@@ -88,14 +88,16 @@ async function handleQuery(chatId, text, senderName) {
     });
 
     try {
-        const response = await client.messages.create({
-            model: 'claude-opus-4-6',
+        const response = await client.chat.completions.create({
+            model: 'gpt-4o',
             max_tokens: 300,
-            system: buildSystemPrompt(weatherForecast),
-            messages
+            messages: [
+                { role: 'system', content: buildSystemPrompt(weatherForecast) },
+                ...messages
+            ]
         });
 
-        const answer = response.content[0].text.trim();
+        const answer = response.choices[0].message.content.trim();
 
         addToHistory(chatId, 'user', text);
         addToHistory(chatId, 'assistant', answer);

@@ -1,7 +1,7 @@
-const Anthropic = require('@anthropic-ai/sdk');
+const OpenAI = require('openai');
 const { addException, addReminder, removeReminder, getState } = require('./state');
 
-const client = new Anthropic();
+const client = new OpenAI();
 
 function buildSystemPrompt(referenceDate = new Date()) {
     const todayDate = new Date(referenceDate);
@@ -71,11 +71,8 @@ function formatHistoryBlock(entries, label) {
 
 async function processMessage(text, senderName, referenceDate = new Date(), source = null, messageHistory = []) {
     try {
-        // Build system prompt blocks with two-tier prompt caching
-        const staticPrompt = buildSystemPrompt(referenceDate);
-        const systemBlocks = [
-            { type: 'text', text: staticPrompt, cache_control: { type: 'ephemeral' } }
-        ];
+        // Build system prompt, appending history context if available
+        let systemPrompt = buildSystemPrompt(referenceDate);
 
         if (messageHistory.length > 0) {
             const todayStr = new Date().toISOString().split('T')[0];
@@ -83,34 +80,25 @@ async function processMessage(text, senderName, referenceDate = new Date(), sour
             const todayMessages = messageHistory.filter(m => m.timestamp.split('T')[0] >= todayStr);
 
             if (olderMessages.length > 0) {
-                systemBlocks.push({
-                    type: 'text',
-                    text: formatHistoryBlock(olderMessages, 'RECENT GROUP CONVERSATION HISTORY (older messages, for context only — do NOT re-extract as new reminders)'),
-                    cache_control: { type: 'ephemeral' }  // stable across most calls, will be cached
-                });
+                systemPrompt += '\n\n' + formatHistoryBlock(olderMessages, 'RECENT GROUP CONVERSATION HISTORY (older messages, for context only — do NOT re-extract as new reminders)');
             }
             if (todayMessages.length > 0) {
-                systemBlocks.push({
-                    type: 'text',
-                    text: formatHistoryBlock(todayMessages, "TODAY'S GROUP CONVERSATION SO FAR (for context only — do NOT re-extract as new reminders)")
-                    // no cache_control — changes with every message
-                });
+                systemPrompt += '\n\n' + formatHistoryBlock(todayMessages, "TODAY'S GROUP CONVERSATION SO FAR (for context only — do NOT re-extract as new reminders)");
             }
         }
 
         console.log(`[CTX] History for ${source}: ${messageHistory.length} messages`);
 
-        const response = await client.messages.create({
-            model: 'claude-opus-4-6',
+        const response = await client.chat.completions.create({
+            model: 'gpt-4o',
             max_tokens: 512,
-            system: systemBlocks,
-            messages: [{
-                role: 'user',
-                content: `Message from ${senderName}:\n${text}`
-            }]
+            messages: [
+                { role: 'system', content: systemPrompt },
+                { role: 'user', content: `Message from ${senderName}:\n${text}` }
+            ]
         });
 
-        const raw = response.content[0].text.trim();
+        const raw = response.choices[0].message.content.trim();
         console.log(`[API] Response: ${raw}`);
 
         // Extract the JSON object, ignoring any surrounding markdown or prose

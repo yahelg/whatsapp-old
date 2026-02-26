@@ -31,9 +31,9 @@ function appendLog(entry) {
 }
 
 // Check for API key
-if (!process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY === 'your_api_key_here') {
-    console.error('\nError: ANTHROPIC_API_KEY not set in .env file');
-    console.error('Get your key from: https://console.anthropic.com\n');
+if (!process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY === 'your_api_key_here') {
+    console.error('\nError: OPENAI_API_KEY not set in .env file');
+    console.error('Get your key from: https://platform.openai.com/api-keys\n');
     process.exit(1);
 }
 
