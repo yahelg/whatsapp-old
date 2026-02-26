@@ -31,8 +31,8 @@ IMPORTANT: These messages are NOT directed at you. You are passively monitoring 
 YOUR ONLY JOB: Extract FACTUAL schedule changes or reminders when a parent ANNOUNCES something (e.g., "Tomorrow we're at Mivneh" or "Don't forget to bring hats").
 
 DEFAULT SCHEDULE:
-- Monday & Thursday: Mivneh (מבנה)
-- Sunday, Tuesday, Wednesday, Friday: Emek (עמק)
+- Monday, Thursday & Friday: Mivneh (מבנה)
+- Sunday, Tuesday, Wednesday: Emek (עמק)
 - Saturday: No school
 
 TODAY: ${today} (${dayName})

@@ -52,8 +52,8 @@ ${weekSchedule.map(d => {
 }).join('\n')}
 
 DEFAULT SCHEDULE (when no exceptions):
-- Monday & Thursday: Mivneh (building)
-- Sunday, Tuesday, Wednesday, Friday: Emek (valley)
+- Monday, Thursday & Friday: Mivneh (building)
+- Sunday, Tuesday, Wednesday: Emek (valley)
 - Saturday: No school (Shabbat)`;
 
     if (weatherForecast) {

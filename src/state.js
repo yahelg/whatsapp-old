@@ -13,7 +13,7 @@ const DEFAULT_STATE = {
         tuesday: 'emek',
         wednesday: 'emek',
         thursday: 'mivneh',
-        friday: 'emek',
+        friday: 'mivneh',
         saturday: 'emek'
     },
     exceptions: [],
