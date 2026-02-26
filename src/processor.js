@@ -1,5 +1,5 @@
 const Anthropic = require('@anthropic-ai/sdk');
-const { addException, addReminder, getState } = require('./state');
+const { addException, addReminder, removeReminder, getState } = require('./state');
 
 const client = new Anthropic();
 
@@ -44,24 +44,66 @@ CRITICAL DATE RULES — apply these exactly when setting the "date" field:
 2. "מחר" / "למחר" / "tomorrow" / next day → "${tomorrow}"
 3. NEVER output ${today} as the date when the message uses "מחר" or "tomorrow".
 
+REVISION CHECK: After analyzing the current message, also review whether the conversation history reveals that any CURRENT REMINDER or EXCEPTION listed above has the wrong date or incorrect details (e.g., a later message clarified the actual date or location). If a correction is needed, include the corrected entry normally in your response AND list the incorrect entry in "removeReminders" so it can be cleaned up.
+
 Respond ONLY with valid JSON:
 {
   "hasScheduleChange": true/false,
   "scheduleChanges": [{"date": "YYYY-MM-DD", "location": "mivneh" or "emek", "reason": "brief summary"}],
   "hasReminder": true/false,
   "reminders": [{"date": "YYYY-MM-DD", "text": "what to remember"}],
+  "removeReminders": [{"date": "YYYY-MM-DD", "text": "exact text of reminder to remove"}],
   "relevant": true/false
 }
 
 Set relevant=false for: questions, greetings, thank you messages, unclear messages, images/media descriptions.`;
 }
 
-async function processMessage(text, senderName, referenceDate = new Date(), source = null) {
+function formatHistoryBlock(entries, label) {
+    const lines = entries.map(m => {
+        const d = new Date(m.timestamp);
+        const date = d.toISOString().split('T')[0];
+        const time = d.toTimeString().substring(0, 5);
+        return `[${date} ${time}] ${m.sender}: ${m.text}`;
+    });
+    return `${label}:\n${lines.join('\n')}`;
+}
+
+async function processMessage(text, senderName, referenceDate = new Date(), source = null, messageHistory = []) {
     try {
+        // Build system prompt blocks with two-tier prompt caching
+        const staticPrompt = buildSystemPrompt(referenceDate);
+        const systemBlocks = [
+            { type: 'text', text: staticPrompt, cache_control: { type: 'ephemeral' } }
+        ];
+
+        if (messageHistory.length > 0) {
+            const todayStr = new Date().toISOString().split('T')[0];
+            const olderMessages = messageHistory.filter(m => m.timestamp.split('T')[0] < todayStr);
+            const todayMessages = messageHistory.filter(m => m.timestamp.split('T')[0] >= todayStr);
+
+            if (olderMessages.length > 0) {
+                systemBlocks.push({
+                    type: 'text',
+                    text: formatHistoryBlock(olderMessages, 'RECENT GROUP CONVERSATION HISTORY (older messages, for context only — do NOT re-extract as new reminders)'),
+                    cache_control: { type: 'ephemeral' }  // stable across most calls, will be cached
+                });
+            }
+            if (todayMessages.length > 0) {
+                systemBlocks.push({
+                    type: 'text',
+                    text: formatHistoryBlock(todayMessages, "TODAY'S GROUP CONVERSATION SO FAR (for context only — do NOT re-extract as new reminders)")
+                    // no cache_control — changes with every message
+                });
+            }
+        }
+
+        console.log(`[CTX] History for ${source}: ${messageHistory.length} messages`);
+
         const response = await client.messages.create({
             model: 'claude-opus-4-6',
             max_tokens: 512,
-            system: buildSystemPrompt(referenceDate),
+            system: systemBlocks,
             messages: [{
                 role: 'user',
                 content: `Message from ${senderName}:\n${text}`
@@ -92,6 +134,16 @@ async function processMessage(text, senderName, referenceDate = new Date(), sour
                 const { changed } = addReminder(reminder.date, reminder.text, text, source);
                 if (changed) {
                     console.log(`[STATE] Reminder: ${reminder.date} - ${reminder.text}`);
+                    updated = true;
+                }
+            }
+        }
+
+        if (result.removeReminders && result.removeReminders.length > 0) {
+            for (const r of result.removeReminders) {
+                const removed = removeReminder(r.date, r.text);
+                if (removed) {
+                    console.log(`[STATE] Removed outdated reminder: ${r.date} - ${r.text}`);
                     updated = true;
                 }
             }

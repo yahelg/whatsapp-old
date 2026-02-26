@@ -3,6 +3,7 @@ const path = require('path');
 
 const STATE_FILE = path.join(__dirname, '..', 'state.json');
 const HISTORY_FILE = path.join(__dirname, '..', 'conversation_history.json');
+const GROUP_HISTORY_FILE = path.join(__dirname, '..', 'group_history.json');
 
 const DEFAULT_STATE = {
     lastUpdated: null,
@@ -86,6 +87,17 @@ function addReminder(date, text, originalMessage = null, source = null) {
     return { state, changed: true };
 }
 
+function removeReminder(date, text) {
+    const state = loadState();
+    const before = state.reminders.length;
+    state.reminders = state.reminders.filter(r => !(r.date === date && r.text === text));
+    if (state.reminders.length < before) {
+        saveState(state);
+        return true;
+    }
+    return false;
+}
+
 function getRemindersForDate(date) {
     const state = loadState();
     const dateStr = date.toISOString().split('T')[0];
@@ -152,13 +164,57 @@ function addToHistory(chatId, role, content) {
     saveHistory(history);
 }
 
+// Per-group raw message history (for LLM context)
+function loadGroupHistory() {
+    try {
+        if (fs.existsSync(GROUP_HISTORY_FILE)) {
+            return JSON.parse(fs.readFileSync(GROUP_HISTORY_FILE, 'utf8'));
+        }
+    } catch (err) {
+        console.error('Error loading group history:', err.message);
+    }
+    return {};
+}
+
+function saveGroupHistory(history) {
+    fs.writeFileSync(GROUP_HISTORY_FILE, JSON.stringify(history, null, 2));
+}
+
+function addGroupMessage(source, { timestamp, sender, text }) {
+    const history = loadGroupHistory();
+    if (!history[source]) history[source] = [];
+
+    history[source].push({ timestamp, sender, text });
+
+    // Prune entries older than 14 days
+    const cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - 14);
+    history[source] = history[source].filter(m => new Date(m.timestamp) >= cutoff);
+
+    // Cap at 300 messages per group
+    if (history[source].length > 300) {
+        history[source] = history[source].slice(-300);
+    }
+
+    saveGroupHistory(history);
+}
+
+function getGroupHistory(source, days = 14) {
+    const history = loadGroupHistory();
+    const entries = history[source] || [];
+    const cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - days);
+    return entries.filter(m => new Date(m.timestamp) >= cutoff);
+}
+
 // Initialize state file if it doesn't exist
 if (!fs.existsSync(STATE_FILE)) {
     saveState(DEFAULT_STATE);
 }
 
 module.exports = {
-    loadState, saveState, addException, addReminder,
+    loadState, saveState, addException, addReminder, removeReminder,
     getRemindersForDate, getLocationForDate, getState,
-    getConversationHistory, addToHistory
+    getConversationHistory, addToHistory,
+    addGroupMessage, getGroupHistory
 };

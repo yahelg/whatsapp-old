@@ -5,7 +5,7 @@ const qrcode = require('qrcode-terminal');
 const path = require('path');
 const fs = require('fs');
 const { processMessage } = require('./processor');
-const { getState } = require('./state');
+const { getState, addGroupMessage, getGroupHistory } = require('./state');
 const { handleQuery } = require('./query');
 const { startScheduler, getLastScheduledMessage, buildUpdateNotification } = require('./scheduler');
 
@@ -69,34 +69,51 @@ function getSourceLabel(groupName) {
 async function backfillGroupMessages(chat, groupName) {
     console.log(`[BACKFILL] Fetching recent messages from "${groupName}"...`);
     try {
-        const messages = await chat.fetchMessages({ limit: 5 });
+        const source = getSourceLabel(groupName);
+        const messages = await chat.fetchMessages({ limit: 500 });
+        const cutoff = new Date();
+        cutoff.setDate(cutoff.getDate() - 14);
+
+        let stored = 0;
+        let processed = 0;
+
         for (const message of messages) {
             if (message.hasMedia || message.type !== 'chat') continue;
             if (!message.body || !message.body.trim()) continue;
 
-            // Reload log each iteration to avoid re-processing newly appended entries
-            const log = loadLog();
-            const alreadyLogged = log.some(e =>
-                e.text === message.body &&
-                Math.abs(new Date(e.timestamp) - new Date(message.timestamp * 1000)) < 60000
-            );
-            if (alreadyLogged) continue;
+            const msgTime = new Date(message.timestamp * 1000);
+            if (msgTime < cutoff) continue;
 
             let senderName = 'Unknown';
             try {
                 const contact = await message.getContact();
                 senderName = contact.pushname || contact.name || 'Unknown';
             } catch (err) {
-                console.log(`[DEBUG] getContact failed: ${err.message}`);
+                // silently skip — common for lid@ format
             }
 
-            console.log(`[BACKFILL] ${senderName}: ${message.body.substring(0, 80)}...`);
-            const result = await processMessage(
-                message.body, senderName, new Date(message.timestamp * 1000), getSourceLabel(groupName)
+            // Store ALL text messages from the last 14 days in group history (no LLM call)
+            addGroupMessage(source, {
+                timestamp: msgTime.toISOString(),
+                sender: senderName,
+                text: message.body
+            });
+            stored++;
+
+            // Only LLM-process messages not already in monitor_log (existing behavior)
+            const log = loadLog();
+            const alreadyLogged = log.some(e =>
+                e.text === message.body &&
+                Math.abs(new Date(e.timestamp) - msgTime) < 60000
             );
+            if (alreadyLogged) continue;
+
+            console.log(`[BACKFILL] Processing: ${senderName}: ${message.body.substring(0, 80)}...`);
+            const result = await processMessage(message.body, senderName, msgTime, source);
+            processed++;
 
             appendLog({
-                timestamp: new Date(message.timestamp * 1000).toISOString(),
+                timestamp: msgTime.toISOString(),
                 sender: senderName,
                 group: groupName,
                 text: message.body,
@@ -105,7 +122,7 @@ async function backfillGroupMessages(chat, groupName) {
                 backfilled: true
             });
         }
-        console.log(`[BACKFILL] Done for "${groupName}"`);
+        console.log(`[BACKFILL] Done for "${groupName}": ${stored} messages stored in history, ${processed} newly processed`);
     } catch (err) {
         console.error(`[BACKFILL] Error for "${groupName}":`, err.message);
     }
@@ -269,6 +286,9 @@ client.on('message_create', async (message) => {
         const msgText = message.body.substring(0, 100);
         console.log(`[MSG] ${senderName}: ${msgText}...`);
 
+        const source = monitorGroupSources.get(chatId);
+        const history = getGroupHistory(source);
+
         // Log message for debugging
         const logEntry = {
             timestamp: new Date().toISOString(),
@@ -276,12 +296,15 @@ client.on('message_create', async (message) => {
             text: message.body
         };
 
-        const result = await processMessage(message.body, senderName, new Date(), monitorGroupSources.get(chatId));
+        const result = await processMessage(message.body, senderName, new Date(), source, history);
 
         // Add result to log entry
         logEntry.analyzed = result.result || null;
         logEntry.stateChanged = result.updated || false;
         appendLog(logEntry);
+
+        // Store in group history after processing (so it's available as context for future messages)
+        addGroupMessage(source, { timestamp: logEntry.timestamp, sender: senderName, text: message.body });
 
         if (result.updated && queryGroupId) {
             console.log('[UPDATED] Schedule/reminders changed! Notifying query group.');
