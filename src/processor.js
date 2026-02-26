@@ -3,7 +3,7 @@ const { addException, addReminder, removeReminder, getState } = require('./state
 
 const client = new OpenAI();
 
-function buildSystemPrompt(referenceDate = new Date()) {
+function buildSystemPrompt(referenceDate = new Date(), source = null) {
     const todayDate = new Date(referenceDate);
     const today = todayDate.toISOString().split('T')[0];
     const dayName = todayDate.toLocaleDateString('en-US', { weekday: 'long' });
@@ -14,6 +14,15 @@ function buildSystemPrompt(referenceDate = new Date()) {
     const tomorrowDayName = tomorrowDate.toLocaleDateString('en-US', { weekday: 'long' });
 
     const state = getState();
+
+    // Filter reminders to this group only (avoid cross-group date contamination)
+    const sourceReminders = state.reminders.filter(r => !source || !r.source || r.source === source);
+    // Tag reminders that were extracted without conversation context
+    const remindersForPrompt = sourceReminders.map(r =>
+        r.hadContext === false
+            ? { ...r, SUSPECT: 'date may be wrong — was extracted without conversation history, please re-evaluate using the history below' }
+            : r
+    );
 
     return `You are a SILENT LISTENER analyzing messages from a parents' WhatsApp group about kids' school logistics in Israel.
 
@@ -30,7 +39,7 @@ TODAY: ${today} (${dayName})
 TOMORROW: ${tomorrow} (${tomorrowDayName})
 
 CURRENT EXCEPTIONS: ${JSON.stringify(state.exceptions)}
-CURRENT REMINDERS: ${JSON.stringify(state.reminders)}
+CURRENT REMINDERS: ${JSON.stringify(remindersForPrompt)}
 
 ONLY extract changes when a parent CLEARLY STATES a change or reminder. Do NOT:
 - Interpret questions as schedule changes
@@ -71,8 +80,10 @@ function formatHistoryBlock(entries, label) {
 
 async function processMessage(text, senderName, referenceDate = new Date(), source = null, messageHistory = []) {
     try {
+        const hasContext = messageHistory.length > 0;
+
         // Build system prompt, appending history context if available
-        let systemPrompt = buildSystemPrompt(referenceDate);
+        let systemPrompt = buildSystemPrompt(referenceDate, source);
 
         if (messageHistory.length > 0) {
             const todayStr = new Date().toISOString().split('T')[0];
@@ -119,7 +130,7 @@ async function processMessage(text, senderName, referenceDate = new Date(), sour
 
         if (result.hasReminder && result.reminders) {
             for (const reminder of result.reminders) {
-                const { changed } = addReminder(reminder.date, reminder.text, text, source);
+                const { changed } = addReminder(reminder.date, reminder.text, text, source, hasContext);
                 if (changed) {
                     console.log(`[STATE] Reminder: ${reminder.date} - ${reminder.text}`);
                     updated = true;
