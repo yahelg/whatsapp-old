@@ -4,11 +4,18 @@ const { getWeekForecast } = require('./weather');
 
 const client = new OpenAI();
 
+function toLocalDateStr(d) {
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
+
 function buildSystemPrompt(weatherForecast) {
     const today = new Date();
     const tomorrow = new Date(today);
     tomorrow.setDate(today.getDate() + 1);
-    const tomorrowStr = tomorrow.toISOString().split('T')[0];
+    const tomorrowStr = toLocalDateStr(tomorrow);
     const tomorrowDayName = tomorrow.toLocaleDateString('en-US', { weekday: 'long' });
     const state = getState();
 
@@ -17,7 +24,7 @@ function buildSystemPrompt(weatherForecast) {
     for (let i = 0; i < 7; i++) {
         const d = new Date(today);
         d.setDate(today.getDate() + i);
-        const dateStr = d.toISOString().split('T')[0];
+        const dateStr = toLocalDateStr(d);
         const dayName = d.toLocaleDateString('en-US', { weekday: 'long' });
 
         // Use getLocationForDate which handles Saturday and exceptions correctly
@@ -40,7 +47,7 @@ function buildSystemPrompt(weatherForecast) {
 
 You are a helpful assistant for a kids' carpool group. You answer questions about the schedule.
 
-TODAY: ${today.toISOString().split('T')[0]} (${today.toLocaleDateString('en-US', { weekday: 'long' })})
+TODAY: ${toLocalDateStr(today)} (${today.toLocaleDateString('en-US', { weekday: 'long' })})
 TOMORROW: ${tomorrowStr} (${tomorrowDayName})
 
 SCHEDULE FOR THE NEXT 7 DAYS:

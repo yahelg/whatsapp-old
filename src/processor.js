@@ -3,14 +3,21 @@ const { addException, addReminder, removeReminder, getState } = require('./state
 
 const client = new OpenAI();
 
+function toLocalDateStr(d) {
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
+
 function buildSystemPrompt(referenceDate = new Date(), source = null) {
     const todayDate = new Date(referenceDate);
-    const today = todayDate.toISOString().split('T')[0];
+    const today = toLocalDateStr(todayDate);
     const dayName = todayDate.toLocaleDateString('en-US', { weekday: 'long' });
 
     const tomorrowDate = new Date(todayDate);
     tomorrowDate.setDate(todayDate.getDate() + 1);
-    const tomorrow = tomorrowDate.toISOString().split('T')[0];
+    const tomorrow = toLocalDateStr(tomorrowDate);
     const tomorrowDayName = tomorrowDate.toLocaleDateString('en-US', { weekday: 'long' });
 
     const state = getState();
@@ -71,7 +78,7 @@ Set relevant=false for: questions, greetings, thank you messages, unclear messag
 function formatHistoryBlock(entries, label) {
     const lines = entries.map(m => {
         const d = new Date(m.timestamp);
-        const date = d.toISOString().split('T')[0];
+        const date = toLocalDateStr(d);
         const time = d.toTimeString().substring(0, 5);
         return `[${date} ${time}] ${m.sender}: ${m.text}`;
     });
@@ -86,7 +93,7 @@ async function processMessage(text, senderName, referenceDate = new Date(), sour
         let systemPrompt = buildSystemPrompt(referenceDate, source);
 
         if (messageHistory.length > 0) {
-            const todayStr = new Date().toISOString().split('T')[0];
+            const todayStr = toLocalDateStr(new Date());
             const olderMessages = messageHistory.filter(m => m.timestamp.split('T')[0] < todayStr);
             const todayMessages = messageHistory.filter(m => m.timestamp.split('T')[0] >= todayStr);
 
