@@ -1,6 +1,13 @@
 const fs = require('fs');
 const path = require('path');
 
+function toLocalDateStr(d) {
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
+
 const STATE_FILE = path.join(__dirname, '..', 'state.json');
 const HISTORY_FILE = path.join(__dirname, '..', 'conversation_history.json');
 const GROUP_HISTORY_FILE = path.join(__dirname, '..', 'group_history.json');
@@ -57,7 +64,7 @@ function addException(date, location, reason, originalMessage = null) {
     // Keep only future/recent exceptions (compare date strings to avoid timezone issues)
     const cutoff = new Date();
     cutoff.setDate(cutoff.getDate() - 7);
-    const cutoffStr = cutoff.toISOString().split('T')[0];
+    const cutoffStr = toLocalDateStr(cutoff);
     state.exceptions = state.exceptions.filter(e => e.date >= cutoffStr);
 
     state.lastMessage = reason;
@@ -80,7 +87,7 @@ function addReminder(date, text, originalMessage = null, source = null, hadConte
     // Keep only future/recent reminders (compare date strings to avoid timezone issues)
     const cutoff = new Date();
     cutoff.setDate(cutoff.getDate() - 1);
-    const cutoffStr = cutoff.toISOString().split('T')[0];
+    const cutoffStr = toLocalDateStr(cutoff);
     state.reminders = state.reminders.filter(r => r.date >= cutoffStr);
 
     saveState(state);
@@ -100,13 +107,13 @@ function removeReminder(date, text) {
 
 function getRemindersForDate(date) {
     const state = loadState();
-    const dateStr = date.toISOString().split('T')[0];
+    const dateStr = toLocalDateStr(date);
     return state.reminders.filter(r => r.date === dateStr);
 }
 
 function getLocationForDate(date) {
     const state = loadState();
-    const dateStr = date.toISOString().split('T')[0];
+    const dateStr = toLocalDateStr(date);
 
     const dayName = date.toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase();
 

@@ -94,8 +94,8 @@ async function processMessage(text, senderName, referenceDate = new Date(), sour
 
         if (messageHistory.length > 0) {
             const todayStr = toLocalDateStr(new Date());
-            const olderMessages = messageHistory.filter(m => m.timestamp.split('T')[0] < todayStr);
-            const todayMessages = messageHistory.filter(m => m.timestamp.split('T')[0] >= todayStr);
+            const olderMessages = messageHistory.filter(m => toLocalDateStr(new Date(m.timestamp)) < todayStr);
+            const todayMessages = messageHistory.filter(m => toLocalDateStr(new Date(m.timestamp)) >= todayStr);
 
             if (olderMessages.length > 0) {
                 systemPrompt += '\n\n' + formatHistoryBlock(olderMessages, 'RECENT GROUP CONVERSATION HISTORY (older messages, for context only — do NOT re-extract as new reminders)');
