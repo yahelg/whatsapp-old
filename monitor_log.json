@@ -578,5 +578,2162 @@
     },
     "stateChanged": true,
     "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-24T09:32:27.475Z",
+    "sender": "רינה חושינסקי",
+    "text": "כמעט מוכנים לפורים.\nביום חמישי נכין רעשנים.",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-24T14:43:37.104Z",
+    "sender": "Amit Sarfaty Alperon",
+    "text": "אני רק אזכיר שלא לשים משו שמכיל אגוזי מלך או פקאן🙏🏻",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-02-26",
+          "text": "Reminder: Do not include walnuts or pecans in the Purim supplies/mishloach manot."
+        }
+      ],
+      "relevant": true
+    },
+    "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-24T16:04:59.189Z",
+    "sender": "Maayan Ben Zvi Fishel",
+    "text": "חשוב!! תודה על התזכורת",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-24T16:17:39.193Z",
+    "sender": "רות פלד גור",
+    "text": "מזמינה את כולם להיכנס למפגש זום קצר. \nהחדר פתוח, נתחיל פעילות של 5 דקות בשעה 18:30\nhttps://edu-il.zoom.us/j/81994788516?pwd=OZ7LAtJEUMoIfSlb5NEbGZNbS2BQEp.1",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-25T08:52:49.955Z",
+    "sender": "רות פלד גור",
+    "text": "יש פיצוץ מים בעמק הצבאים. \nאנחנו חוזרים למבנה להמשך היום",
+    "analyzed": {
+      "hasScheduleChange": true,
+      "scheduleChanges": [
+        {
+          "date": "2026-02-25",
+          "location": "mivneh",
+          "reason": "Water pipe burst at Emek — returning to Mivneh for the rest of the day"
+        }
+      ],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": true
+    },
+    "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-25T16:43:38.573Z",
+    "sender": "רות פלד גור",
+    "text": "מהמשחק האבקה ששיחקנו היום על איך דבורים מאביקות פרחים🌸🐝🤸🏼‍♀️",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-25T16:43:42.650Z",
+    "sender": "רות פלד גור",
+    "text": "מהדס המדהימה שמובילה תהליך לא פחות ממדהים בחצר האחורית שהפכה להיות החצר של מבוע ",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-25T17:51:27.375Z",
+    "sender": "רות פלד גור",
+    "text": "מזכירה, להביא למחר 🙏",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-25T18:50:02.927Z",
+    "sender": "Naama Ben Hamo",
+    "text": "היי ערב טוב\nהשבוע החליפו למיכאלה בגדים וזה לא נמצא בגן. אולי בטעות זה הגיע לבית אחר..\nנשמח לקבל חזרה אם מישהו נתקל בטייץ פוטר שחור של נקסט (עם כוכב בברכיים) ופוטר טורקיז של פוקס",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-25T19:06:15.074Z",
+    "sender": "Rebecca Z",
+    "text": "*PSA* You may or may not have noticed the little note at the bottom of our vacation schedule that we will be taking a Friday off at some point for staff activities. That day will be *May 1*. On May 1 there will be no gan, and the Gan Shelanu staff will be spending a fun morning together away from gan. We will add it to the vacation schedule and please note it down, and we will of course send a reminder a couple weeks before.",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-05-01",
+          "text": "No Gan Shelanu – staff activity day. No gan on this Friday.",
+          "source": "Gan Shelanu"
+        }
+      ],
+      "relevant": true
+    },
+    "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-26T04:10:44.280Z",
+    "sender": "רינה חושינסקי",
+    "text": "לְהוֹרֵי גַּן פלג__  \nשלום רב,  \nהתומכת __שרית___ נאלצת להיעדר מחר ולצערנו, עדיין לא נמצאה מחליפה. לפיכך, הגן לא ייפתח בשלב זה.  \nאנו ממשיכים במאמצים למצוא מחליפה, ובמידה ויימצא פתרון, נעדכן אתכם מיידית.  \nאנו מתנצלים על אי הנוחות.  \nבברכה,  \n*מחלקת גני הילדים-מינהל חינוך ירושלים*",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-02-27",
+          "text": "Gan Peleg may not open on Friday – support staff (Sarit) absent and no replacement found yet. Updates to follow if a solution is found. (Source: Jerusalem Education Dept.)"
+        }
+      ],
+      "relevant": true
+    },
+    "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-26T04:11:02.034Z",
+    "sender": "רינה חושינסקי",
+    "text": "טוב שלחו חי את זה עכשיו .",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T04:11:32.250Z",
+    "sender": "רינה חושינסקי",
+    "text": "הזייה שש בבוקר",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T04:13:00.724Z",
+    "sender": "רינה חושינסקי",
+    "text": "כמובןהשאני לא מוכנה לזה",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T04:14:43.381Z",
+    "sender": "רינה חושינסקי",
+    "text": "כמובן שאני לא מוכנה לזה.",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T04:15:11.771Z",
+    "sender": "רינה חושינסקי",
+    "text": "אנחנו נפתח עם מרוואה .❤️",
+    "analyzed": null,
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T04:15:25.595Z",
+    "sender": "רינה חושינסקי",
+    "text": "אנסה להגיע מוקדם",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T04:15:40.289Z",
+    "sender": "רינה חושינסקי",
+    "text": "נהייה החוץ עד שמרוואה תגיע",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T04:17:09.507Z",
+    "sender": "רינה חושינסקי",
+    "text": "הזייה שאין מילים",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T05:13:32.817Z",
+    "sender": "רינה חושינסקי",
+    "text": "טוב שוחחתי עםמ האחראית מהעירייה שאמרה  שעכשיו רק קיבלה אישור חריג  שמרוא\nה תחליף היות והיא לא שייכת לגני ילדים.",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-02-27",
+          "text": "Gan Peleg WILL open on Friday – a replacement for Sarit has been approved (special authorization from the municipality). Marua will substitute."
+        }
+      ],
+      "relevant": true
+    },
+    "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-26T05:15:00.133Z",
+    "sender": "רינה חושינסקי",
+    "text": "המשמעות שאם לא מוצאים מחליפה ל סייעת לא יאשרו לפוח את הגן גם    עם מרואה",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T05:16:11.389Z",
+    "sender": "Orly Monnickendam",
+    "text": "זה אומר שהם כן אישרו לפתוח עם מארווה ובלי סייעת נוספת?",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T05:16:23.042Z",
+    "sender": "רינה חושינסקי",
+    "text": "חריג כן",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T05:18:00.952Z",
+    "sender": "Naama Ben Hamo",
+    "text": "אז לא הבנתי\nיש או אין גן ומתי נפתח?",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T05:18:06.681Z",
+    "sender": "רינה חושינסקי",
+    "text": "כן",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T05:18:43.010Z",
+    "sender": "רינה חושינסקי",
+    "text": "אני בדרך",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T05:19:12.658Z",
+    "sender": "Naama Ben Hamo",
+    "text": "סבבה",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T05:29:09.261Z",
+    "sender": "Orly Monnickendam",
+    "text": "תודה רבה רינה!!",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T05:39:39.623Z",
+    "sender": "Ruth Berger Caspi",
+    "text": "ממש תודה! אין עלייך",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T05:44:44.376Z",
+    "sender": "Naama Ben Hamo",
+    "text": "רינה תודה רבה! אין עלייך בעולם!\nמוערך מאד❤️",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T05:50:07.090Z",
+    "sender": "Adi Amar-Schwartz",
+    "text": "רינה תודה ❤️ ממש לא מובן מעליו!!",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T05:50:13.674Z",
+    "sender": "Geznatali",
+    "text": "לא מובן מאליו! \nתודה רינה👑\nאם יש משהו שאפשר שנעזור בו תגידי לנו בבקשה 🙏🏼",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T05:56:17.289Z",
+    "sender": "ביתיה ליכטנברג-פרידמן",
+    "text": "תודה רינה!! 🩷🩷",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T06:07:14.227Z",
+    "sender": "Maayan Ben Zvi Fishel",
+    "text": "אין כמוך רינה!!!❤️",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T06:07:50.609Z",
+    "sender": "קארין",
+    "text": "תודה רבה רינוש ❤️❤️",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T07:11:21.086Z",
+    "sender": "ella",
+    "text": "אין כמוך רינה ❤️ זכינו!",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T07:33:26.993Z",
+    "sender": "Adi F",
+    "text": "ממש ♥️",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-12T09:48:28.000Z",
+    "sender": "רינה חושינסקי",
+    "group": "גן פלג 2025-2026",
+    "text": "יצאנו עכשיו",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-12T09:48:32.000Z",
+    "sender": "רינה חושינסקי",
+    "group": "גן פלג 2025-2026",
+    "text": "היה מושלם",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-12T10:59:22.000Z",
+    "sender": "Naama Ben Hamo",
+    "group": "גן פלג 2025-2026",
+    "text": "איזה כיףףף\nתודה רבה❤️",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-12T11:01:30.000Z",
+    "sender": "Adi Amar-Schwartz",
+    "group": "גן פלג 2025-2026",
+    "text": "וואי נראה ממש ממש כיף!",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-12T11:02:24.000Z",
+    "sender": "Adi F",
+    "group": "גן פלג 2025-2026",
+    "text": "מהמם 😍",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-12T11:12:55.000Z",
+    "sender": "ella",
+    "group": "גן פלג 2025-2026",
+    "text": "איזה כיף 😍🤩",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-12T11:15:28.000Z",
+    "sender": "עינב גוטל-קליין",
+    "group": "גן פלג 2025-2026",
+    "text": "😍😍",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-12T11:19:58.000Z",
+    "sender": "Einat Gazit Lifshitz",
+    "group": "גן פלג 2025-2026",
+    "text": "תענוג של יום❤️",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-12T13:25:38.000Z",
+    "sender": "ביתיה ליכטנברג-פרידמן",
+    "group": "גן פלג 2025-2026",
+    "text": "תודה רבה! נהדר! 💐💐💐",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-12T17:12:44.000Z",
+    "sender": "Orly Monnickendam",
+    "group": "גן פלג 2025-2026",
+    "text": "משהי יכולה לשלוח פה שוב את המתכון לחלות ששלחו בתחילת שנה?",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-12T17:14:58.000Z",
+    "sender": "Orly Monnickendam",
+    "group": "גן פלג 2025-2026",
+    "text": "מצאתי, תודה",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-12T17:29:59.000Z",
+    "sender": "ella",
+    "group": "גן פלג 2025-2026",
+    "text": "תודה שהזכרת לי לתזכר 🤭\nכרמל תורנית שישי השבוע",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-02-13",
+          "text": "Carmel is on duty this Friday."
+        }
+      ],
+      "removeReminders": [],
+      "relevant": true
+    },
+    "stateChanged": true,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-12T18:40:18.000Z",
+    "sender": "Einat Gazit Lifshitz",
+    "group": "גן פלג 2025-2026",
+    "text": "תודה!",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-12T18:48:18.000Z",
+    "sender": "Adi F",
+    "group": "גן פלג 2025-2026",
+    "text": "אלה איפה רואים את התאריכים?",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-12T19:07:08.000Z",
+    "sender": "ella",
+    "group": "גן פלג 2025-2026",
+    "text": "👆🏼",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-16T07:39:14.000Z",
+    "sender": "רינה חושינסקי",
+    "group": "גן פלג 2025-2026",
+    "text": "ביום חמישי  תתקיים מסיבת פיגמות.",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-02-19",
+          "text": "Pajama party on Thursday."
+        }
+      ],
+      "removeReminders": [],
+      "relevant": true
+    },
+    "stateChanged": true,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-16T09:52:55.000Z",
+    "sender": "Maayan Ben Zvi Fishel",
+    "group": "גן פלג 2025-2026",
+    "text": "אלופה אלה!!",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-16T10:00:41.000Z",
+    "sender": "Einat Gazit Lifshitz",
+    "group": "גן פלג 2025-2026",
+    "text": "מדהימה!",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-16T10:30:30.000Z",
+    "sender": "רינה חושינסקי",
+    "group": "גן פלג 2025-2026",
+    "text": "יום משפחה שמח",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-16T10:33:02.000Z",
+    "sender": "רינה חושינסקי",
+    "group": "גן פלג 2025-2026",
+    "text": "הכנו פמוטחם ליום המשפחה",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-16T18:19:46.000Z",
+    "sender": "Maayan Ben Zvi Fishel",
+    "group": "גן פלג 2025-2026",
+    "text": "נהדר!!!",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-16T19:56:11.000Z",
+    "sender": "Einat Gazit Lifshitz",
+    "group": "גן פלג 2025-2026",
+    "text": "מקסים❤️",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-17T04:48:44.000Z",
+    "sender": "Desi Or",
+    "group": "גן פלג 2025-2026",
+    "text": "לא היום, חברים, פה אמרו לי שזה היום 🤣",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-17T06:16:52.000Z",
+    "sender": "Naama Ben Hamo",
+    "group": "גן פלג 2025-2026",
+    "text": "בוקר אור\nאשמח שתשתבצו מחדש בטבלת פירות לחודשים פברואר-אפריל.\nיש שבועות שדילגתי בגלל החגים.\nיום מקסים לכולם.",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-17T07:22:52.000Z",
+    "sender": "Naama Ben Hamo",
+    "group": "גן פלג 2025-2026",
+    "text": "בבקשה שכל הורה יבדוק עם עצמו אם השתבץ בעבר. ואם רק פעם אחת\nמתחילת השנה, אז זה הזמן לפעם השניה..\nשלא יהיה מצב שזה תמיד ״נופל״ על אותם הורים.\n🙏 תודה",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-17T07:28:44.000Z",
+    "sender": "Einat Gazit Lifshitz",
+    "group": "גן פלג 2025-2026",
+    "text": "תודה נעמה❤️",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-17T07:31:52.000Z",
+    "sender": "Naama Ben Hamo",
+    "group": "גן פלג 2025-2026",
+    "text": "באהבה\nתודה לכם על שיתוף הפעולה",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-17T20:10:16.000Z",
+    "sender": "ella",
+    "group": "גן פלג 2025-2026",
+    "text": "סליחה על השעה, זו רשימת המשך לתורני ותורניות שישי עד לסוף השנה",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-18T09:25:55.000Z",
+    "sender": "ella",
+    "group": "גן פלג 2025-2026",
+    "text": "תזכורת שהדס תורנית שישי השבוע (:",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-02-20",
+          "text": "Reminder: Hadas is on duty this Friday."
+        }
+      ],
+      "removeReminders": [],
+      "relevant": true
+    },
+    "stateChanged": true,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-18T09:26:15.000Z",
+    "sender": "רינה חושינסקי",
+    "group": "גן פלג 2025-2026",
+    "text": "מחר מסיבת פיגמות",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-02-19",
+          "text": "Pajama party tomorrow."
+        }
+      ],
+      "removeReminders": [],
+      "relevant": true
+    },
+    "stateChanged": true,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-19T04:54:32.000Z",
+    "sender": "Naama Ben Hamo",
+    "group": "גן פלג 2025-2026",
+    "text": "בוקר אור\nמזכירה👆",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-19T05:12:56.000Z",
+    "sender": "קארין",
+    "group": "גן פלג 2025-2026",
+    "text": "תודה שהזכרת",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-19T08:21:41.000Z",
+    "sender": "רינה חושינסקי",
+    "group": "גן פלג 2025-2026",
+    "text": "מתוקים ברמות",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-19T08:22:48.000Z",
+    "sender": "Naama Ben Hamo",
+    "group": "גן פלג 2025-2026",
+    "text": "איזה מתוקים❤️",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-19T08:31:00.000Z",
+    "sender": "Maayan Ben Zvi Fishel",
+    "group": "גן פלג 2025-2026",
+    "text": "כאלה מתוקים!!😍",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-19T09:39:29.000Z",
+    "sender": "ella",
+    "group": "גן פלג 2025-2026",
+    "text": "חמודים ממש 😍",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-19T11:02:00.000Z",
+    "sender": "ella",
+    "group": "גן פלג 2025-2026",
+    "text": "מהמם!",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-19T15:11:33.000Z",
+    "sender": "רינה חושינסקי",
+    "group": "גן פלג 2025-2026",
+    "text": "מגניב",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-19T15:46:38.000Z",
+    "sender": "רינה חושינסקי",
+    "group": "גן פלג 2025-2026",
+    "text": "מידהו במקרה בתלפיןת?",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-19T15:47:10.000Z",
+    "sender": "רינה חושינסקי",
+    "group": "גן פלג 2025-2026",
+    "text": "קנינו חומרי יצירה ממשיד ומחשבה ושילמנו",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-19T17:40:17.000Z",
+    "sender": "Naama Ben Hamo",
+    "group": "גן פלג 2025-2026",
+    "text": "למתי את צריכה?\nאני יכולה לאסוף מחר אם זה עוזר",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-19T19:39:21.000Z",
+    "sender": "רינה חושינסקי",
+    "group": "גן פלג 2025-2026",
+    "text": "מעןלה",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-21T20:26:31.000Z",
+    "sender": "רינה חושינסקי",
+    "group": "גן פלג 2025-2026",
+    "text": "שבוע טוב  \nמתחפשים ביום ראשון  1/3.\nלגביי משלוח מנות  נשלח הודעה נפרדת מחר.",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-22T09:56:34.000Z",
+    "sender": "רינה חושינסקי",
+    "group": "גן פלג 2025-2026",
+    "text": "לוכדי החלומות מוכנים..",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-22T09:56:53.000Z",
+    "sender": "Naama Ben Hamo",
+    "group": "גן פלג 2025-2026",
+    "text": "מהמם",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-22T09:57:02.000Z",
+    "sender": "Einat Gazit Lifshitz",
+    "group": "גן פלג 2025-2026",
+    "text": "איזה כיף תודה❤️✨",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-22T10:39:59.000Z",
+    "sender": "Einat Gazit Lifshitz",
+    "group": "גן פלג 2025-2026",
+    "text": "פשש איזו חגיגה👑🥰🌟💃🏻",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-22T10:41:33.000Z",
+    "sender": "רינה חושינסקי",
+    "group": "גן פלג 2025-2026",
+    "text": "עןד מעט יפול  המשטר בטהרן ואז נחזור  לחגוג .. על חשבוני❤️",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-22T12:40:04.000Z",
+    "sender": "ella",
+    "group": "גן פלג 2025-2026",
+    "text": "מדהים 🤩😍",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-22T13:05:28.000Z",
+    "sender": "רינה חושינסקי",
+    "group": "גן פלג 2025-2026",
+    "text": "ביום ראשון הצהרון  יתחיל ב12 עד  14.30.\nילדים שלא רשומים לצהרון  מתבקשים לאסוף ב12.",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-03-01",
+          "text": "On Sunday, the daycare begins at 12:00 and ends at 14:30. Children not registered for daycare should be picked up at 12:00."
+        }
+      ],
+      "removeReminders": [],
+      "relevant": true
+    },
+    "stateChanged": true,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-22T13:08:05.000Z",
+    "sender": "ella",
+    "group": "גן פלג 2025-2026",
+    "text": "ביום ראשון 1.3 מסיבת תחפושות בגן 🎭\nכל ילד מביא משלוח מנות שכולל:\n*חטיף מלוח קטן\n*שני שוקולדים קטנים\n*עוגיה או אוזן המן\nהמשלוחים יחולקו בין הילדים ע\"י הגרלה 🧺",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-03-01",
+          "text": "On costume party day, each child should bring a mishloach manot with a small salty snack, two small chocolates, and a cookie or hamantaschen. Distribution will be by lottery."
+        }
+      ],
+      "removeReminders": [],
+      "relevant": true
+    },
+    "stateChanged": true,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-26T05:50:07.000Z",
+    "sender": "Adi Amar-Schwartz",
+    "group": "גן פלג 2025-2026",
+    "text": "רינה תודה ❤️ ממש לא מובן מאליו!!",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-16T05:17:24.000Z",
+    "sender": "Gila B",
+    "group": "Gan Shelanu announcements",
+    "text": "If anyone has leftover challah we'll be happy to use it tomorrow for rosh chodesh french toast",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-16T16:08:23.000Z",
+    "sender": "Gila B",
+    "group": "Gan Shelanu announcements",
+    "text": "Reminder to regularly check your kids for lice. Thanks!",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-02-16",
+          "text": "Reminder to regularly check your kids for lice."
+        }
+      ],
+      "removeReminders": [],
+      "relevant": true
+    },
+    "stateChanged": true,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-22T16:02:20.000Z",
+    "sender": "Rebecca Z",
+    "group": "Gan Shelanu announcements",
+    "text": "Updated! https://docs.google.com/document/d/1N5RapJz0UC222vFHZChb791mLUeaeYaOz41aA2Zl2EQ/edit?usp=sharing",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false,
+    "backfilled": true
+  },
+  {
+    "timestamp": "2026-02-26T07:51:14.662Z",
+    "sender": "עינב גוטל-קליין",
+    "text": "תודה רינה! מעריכים מאד 😍",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T09:34:11.525Z",
+    "sender": "S M",
+    "text": "מחזקים אותך אל תשימי עליהם",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T09:34:29.907Z",
+    "sender": "Naama Ben Hamo",
+    "text": "תביאי את הטלפון שלה, אני אעשה לה סדר",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T09:34:54.897Z",
+    "sender": "ורד אוזן",
+    "text": "אשמח גם לדבר איתה",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T09:35:54.932Z",
+    "sender": "Naama Ben Hamo",
+    "text": "ואל תתייחסי אליה, הלוואי וחצי היו כמוך המדינה שלנו הייתה נראית אחרת!\nהיא צריכה להתבייש שזה מה שהיא עשתה.",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T09:36:58.609Z",
+    "sender": "Maayan Ben Zvi Fishel",
+    "text": "אנחנו מאחורייך רינה, בכל דבר!",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T09:51:44.170Z",
+    "sender": "Naama Ben Hamo",
+    "text": "ותודה שאיפשרת לילדים שלנו להיות בשיגרה ובמסגרת, ולנו ההורים להגיע לעבודה❤️\n@246054532444269, אנחנו איתך תמיד!",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T10:05:32.199Z",
+    "sender": "אפרת Efrat",
+    "text": "ממתי צעקות זה דרך להתנהל😱😱",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T12:52:41.936Z",
+    "sender": "רות פלד גור",
+    "text": "במסגרת יום ארצות, היום ראינו את הארצות אליהן התחפשו הילדים בעזרת גוגל מפות. \n׳ביקרנו׳ בארצות\nסין 🇨🇳\nיפן 🇯🇵 \nוויאטנאם 🇻🇳\nמקסיקו 🇲🇽 \nארצות הברית 🇺🇸 \n\nולבקשת הילדים גם אוסטרליה 🇦🇺 ואיסלנד 🇮🇸 \nראינו גם סרטון על יפן ואיסלנד. הילדים היו מרותקים ❤️",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T13:14:29.015Z",
+    "sender": "Shakedora",
+    "text": "מזכירה שמחר נפגש כרגיל *במבנה* 🏠🏡 \n\nלא לשכוח להביא:\n\n* ציוד לשיעור תורה- ספר בראשית ומחברת סיפורי בריאה. \n* ציוד לשיעור עברית- מחברת עברית, חוברת מה עושים, וחוברת קסם וחברים 3. \n\nמחר יום פיג׳מות 🌝✨🌛🌕\nאפשר להגיע עם בובה, נעלי בית ובגדי שינה.",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-02-27",
+          "text": "Don't forget to bring: Torah class supplies (Book of Genesis and Creation Stories notebook), Hebrew class supplies (Hebrew notebook, 'What to Do' workbook, and 'Magic and Friends 3' workbook). Pajama Day: come with a doll, slippers, and sleepwear."
+        }
+      ],
+      "removeReminders": [],
+      "relevant": true
+    },
+    "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-26T16:34:25.192Z",
+    "sender": "Rebecca Z",
+    "text": "We have a small favor to ask of someone going to a supermarket tonight. Please be in touch if you can help. Thanks!",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T16:48:41.484Z",
+    "sender": "Gila B",
+    "text": "Thank you all for the yummy treats. 🥖🥐🩷",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-26T17:34:24.766Z",
+    "sender": "רות פלד גור",
+    "text": "שני אירועים קרובים ומרגשים בקרוב \n\n1. \nביום שני 9.3 נחזיר אל בית הספר מסורת בית ספרית שהתקיימה שנים רבות בגבעת גונן- *טיול בית ספרי*. \nביום זה נצא ליום טיול אחד אליו יצאו כלל כיתות בית הספר. \nמקום הטיול הנבחר השנה: חוף פלמחים. \nבמהלך היום נקיים תחנות ספורטיביות בחוף, ותחרות בין הכיתות של בניית ארמונות בחול. \n\nבמהלך היום לא תתאפשר כניסה לים. כל הפעילויות יהיו על החוף *בלבד*\nיציאת מבית הספר: 8:30 \nחזרה לבית הספר: 14:30 \n\nיש לחתום על חוזר ולהעבירו למחנכי הכיתות🙏.\n\nמתרגשים ומצפים מאוד, צוות בית הספר\n\n2. טיל שנתי אל מערות בית גוברין ב15.3 אישורי יציאה נמסרו היום בכיתה. \n\nאת האישורים ניתן גם לשלוח חתומים דרך הווטסאפ.",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-03-09",
+          "text": "School-wide trip to Palmachim Beach with sports activities and sandcastle building; no sea access. Depart from school at 8:30, return by 14:30. Sign and return permission slip."
+        },
+        {
+          "date": "2026-03-15",
+          "text": "Annual trip to Beit Guvrin Caves. Permission slips distributed in class; can be signed and returned via WhatsApp."
+        }
+      ],
+      "removeReminders": [],
+      "relevant": true
+    },
+    "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-26T18:03:11.558Z",
+    "sender": "אורית",
+    "text": "שלום הורים יקרים,\nאני אורית , משבוע הבא אצטרף לרות ואחליף את שקד שיוצאת לחופשת לידה.\nהשבוע פגשתי את הילדים המתוקים ואני כבר נרגשת ומחכה להיות חלק מצוות מבוע.\nאשמח לפגוש אתכם בפסטיבל פורים ביום ראשון הקרוב וב'מסיבת המשחקים עם ההורים' ביום שישי הבא (6.3)\nלהתראות ופורים שמח\nאורית🌿",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-03-01",
+          "text": "Purim festival on Sunday. Meet Orith who is joining the team as Shaked goes on maternity leave."
+        },
+        {
+          "date": "2026-03-06",
+          "text": "Game party with parents on Friday (6.3)."
+        }
+      ],
+      "removeReminders": [],
+      "relevant": true
+    },
+    "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-27T07:28:16.003Z",
+    "sender": "רינה חושינסקי",
+    "text": "היא דאלה עם ברו",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-27T07:39:57.681Z",
+    "sender": "Naama Ben Hamo",
+    "text": "שקדים טחונים זה בסדר?\n(פתאום קלטתי שזה במתכון של האוזני המן)",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-27T07:40:29.261Z",
+    "sender": "Amit Sarfaty Alperon",
+    "text": "כן אין בעיה עם שקדים",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-27T08:27:31.441Z",
+    "sender": "ella",
+    "text": "עוד תזכורת לגבי יום ראשון (כי אני שכחתי 🫣)",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-27T08:32:11.794Z",
+    "sender": "Nitzan Guberman",
+    "text": "המשלוח אמור להיות ארוז, נכון? (לא אורזים בגן או משהו)",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-27T08:47:46.876Z",
+    "sender": "Naama Ben Hamo",
+    "text": "זה המשלוח מנות שצריך להכין",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-27T08:48:25.085Z",
+    "sender": "קארין",
+    "text": "מבחינת אלרגנים?",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-27T08:48:45.032Z",
+    "sender": "Amit Sarfaty Alperon",
+    "text": "אגוזי מלך ופקאן",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-27T08:48:59.243Z",
+    "sender": "Naama Ben Hamo",
+    "text": "זה",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-27T08:52:26.913Z",
+    "sender": "קארין",
+    "text": "תודה",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-27T09:18:49.685Z",
+    "sender": "רות פלד גור",
+    "text": "נשמח למתנדב/ת לעשות כביסה למגבות בכיתה",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-27T10:20:09.044Z",
+    "sender": "ella",
+    "text": "הבהרה:\nביום שני הגן פתוח כרגיל",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": true
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-27T10:20:43.100Z",
+    "sender": "קארין",
+    "text": "מתי החופש?",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-27T10:22:09.368Z",
+    "sender": "Naama Ben Hamo",
+    "text": "שלישי ורביעי",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-27T10:38:26.694Z",
+    "sender": "רינה חושינסקי",
+    "text": "שימו לב בלי אגוזים",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-02-28",
+          "text": "Do not include any nuts."
+        }
+      ],
+      "removeReminders": [],
+      "relevant": true
+    },
+    "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-27T10:39:13.949Z",
+    "sender": "ביתיה ליכטנברג-פרידמן",
+    "text": "ביום ראשון 1.3 מסיבת תחפושות בגן 🎭\nכל ילד מביא משלוח מנות שכולל:\n*חטיף מלוח קטן\n*שני שוקולדים קטנים\n*עוגיה או אוזן המן\nהמשלוחים יחולקו בין הילדים ע\"י הגרלה 🧺",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-27T11:30:31.793Z",
+    "sender": "Shakedora",
+    "text": "משפחות מבוע היקרות.\nהיום סיימתי את תפקידי המרגש בתור מחנכת כיתת מבוע, אני יוצאת לחופשת מנוחה לפני הלידה. אני בהודיה עמוקה על הזכות ללוות אתכם ואת ילדיכם בתחילת דרככם בבית הספר המדהים הזה! \nאני מודה לכם שנתתם בי אמון ומאוד עצובה להפרד מהילדות והילדים המדהימים שלכם שנכנסו עמוק עמוק ללב שלי. \n\nניפרד פנים אל פנים באירוע סיכום תקופת המשחקים, אבל כבר בינתיים אני יוצאת מקבוצת ההורים ומפנה מקום לאורית המדהימה, שתלווה אתכם ואת הילדים בהמשך הדרך. אני סומכת עליה בלב שלם ומעבירה את המקל לידייה המסורות. \n\nשבת שלום לכל המשפחות היקרות, מאחלת לכם את כל הטוב בעולם! 🕊️\nבהתרגשות רבה ואהבה גדולה,\nלהתראות,\nשקד",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-27T12:16:42.721Z",
+    "sender": "Ruth Berger Caspi",
+    "text": "עלול להכיל זו גם בעיה?",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-27T12:19:33.766Z",
+    "sender": "Ruth Berger Caspi",
+    "text": "כי עכשיו אני רואה שכמעט בכל השוקולדים והעוגיות יש אגוזים או שעלול להכיל",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-27T12:22:24.485Z",
+    "sender": "Adi F",
+    "text": "רק מלך או פקאן אסור",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": true
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-27T12:41:49.734Z",
+    "sender": "Amit Sarfaty Alperon",
+    "text": "אפשר עלול רק לא מכיל",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-28T08:39:28.133Z",
+    "sender": "רות פלד גור",
+    "text": "חיבוק גדול לילדים ולילדות. \nנשמח לקבל סרטונים, הודעות ותמונות. \n❤️🫶❤️",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-28T17:18:58.306Z",
+    "sender": "Rebecca Z",
+    "text": "Dear parents, Gan Shelanu will remained closed through Monday as per Pikud Ha'Oref's instructions. We will be having zoom circle time and afternoon story time, and work in a Purim party with a chance to show off costumes. We will miss Purim festivities in gan, but in 2020 we celebrated Yom Haatzmaut in July, so anything is possible. Please let us know about miluim call-ups. We are here to support our gan families in every way possible. Hopefully by the end of tomorrow, your child's project bags (including mishloach manot) will be available for pick-up in gan, and we'll make our books and toys available to borrow for those who want to venture out. We'll send out a message later with zoom times (and remind everyone that our zooms are there to help entertain and stay in touch with no pressure to have your child attend or be at all visible while signed in).",
+    "analyzed": {
+      "hasScheduleChange": true,
+      "scheduleChanges": [
+        {
+          "date": "2026-03-02",
+          "location": "closed",
+          "reason": "Gan Shelanu will remain closed through Monday as per Pikud Ha'Oref's instructions."
+        }
+      ],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-03-02",
+          "text": "Monday: Gan Shelanu closed. Zoom circle time and afternoon story time planned. Purim party on Zoom to show costumes. Project bags and mishloach manot may be available for pick-up, books and toys available to borrow."
+        }
+      ],
+      "removeReminders": [
+        {
+          "date": "2026-03-02",
+          "text": "Pajama day. Kids exchange mishloach manot (made in gan). Gan ends early at 15:45 (Taanit Esther)."
+        }
+      ],
+      "relevant": true
+    },
+    "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-28T17:19:47.918Z",
+    "sender": "Rebecca Z",
+    "text": "If anyone anticipates needing flexibility with tuition payments for March, please reach out to Gila by tomorrow morning.",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-28T17:29:53.321Z",
+    "sender": "Gila B",
+    "text": "https://docs.google.com/document/d/1z-KjIB8UECBJaEoIaUuN9EvYFkXa4buOT-O6kKzyvUM/edit?usp=sharing Summary from last night's zoom",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-28T17:29:54.119Z",
+    "sender": "Gila B",
+    "text": "Resending these resources since unfortunately they are needed again",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-28T17:29:53.768Z",
+    "sender": "Gila B",
+    "text": "While you wait this one out, here are some ideas that I hope can be helpful. \nhttps://docs.google.com/document/d/11ZaItRbBGenY8PlxWK-_38B14f5cbcfm1ZYaJ9dsUdM/edit?usp=sharing",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-28T17:47:10.076Z",
+    "sender": "Amit Sarfaty Alperon",
+    "text": "אין עליך רינה ❤️",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-28T17:48:36.344Z",
+    "sender": "Maayan Ben Zvi Fishel",
+    "text": "תודה רינה❤️ נשלח מחר תמונה עם התחפושת🙏🏻",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-28T17:48:53.613Z",
+    "sender": "רינה חושינסקי",
+    "text": "מצויין",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-28T17:49:42.623Z",
+    "sender": "Naama Ben Hamo",
+    "text": "מהממת שאת❤️ תודה רבה\nלילה שקט לכולם💕",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-28T17:50:16.326Z",
+    "sender": "Einat Gazit Lifshitz",
+    "text": "רינה נשיקות חמות❤️",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
+  },
+  {
+    "timestamp": "2026-02-28T18:25:57.284Z",
+    "sender": "Gila B",
+    "text": "We'll do circle time at 9:40 tomorrow morning, and a bedtime story time sometime between 5-6 pm, exact time will be announced tomorrow.",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-03-01",
+          "text": "Circle time at 9:40 AM, and bedtime story time between 5-6 PM, exact time to be announced."
+        }
+      ],
+      "removeReminders": [],
+      "relevant": true
+    },
+    "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-28T18:26:56.255Z",
+    "sender": "Rebecca Z",
+    "text": "Monday morning yoga with Einat at 10 🧘🏻‍♀️",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": true,
+      "reminders": [
+        {
+          "date": "2026-03-02",
+          "text": "Monday morning yoga with Einat at 10 AM."
+        }
+      ],
+      "removeReminders": [],
+      "relevant": true
+    },
+    "stateChanged": true
+  },
+  {
+    "timestamp": "2026-02-28T18:32:13.629Z",
+    "sender": "Gila B",
+    "text": "around 3 pm my kids and I are planning to go to antigonos park in costume. There is a big clean miklat right there.  If you live  close by and want to get out of the house you are welcome to come join us, with or without costumes.",
+    "analyzed": {
+      "hasScheduleChange": false,
+      "scheduleChanges": [],
+      "hasReminder": false,
+      "reminders": [],
+      "removeReminders": [],
+      "relevant": false
+    },
+    "stateChanged": false
   }
 ]
